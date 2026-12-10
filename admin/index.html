@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wedding Invitation Builder - Admin</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="admin.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+<body>
+    <div class="builder-layout">
+        <!-- ဘယ်ဘက်ခြမ်း - Form -->
+        <aside class="editor-panel">
+            <div class="editor-header">
+                <h2>💍 Wedding Builder</h2>
+                <div class="action-buttons">
+                    <button id="btnSaveJson" type="button" class="btn secondary">💾 Save JSON</button>
+                    <label class="btn secondary" style="cursor:pointer;">
+                        📂 Load JSON <input type="file" id="inputLoadJson" accept=".json" hidden>
+                    </label>
+                    <button id="btnExportZip" type="button" class="btn primary">📦 Export (.zip)</button>
+                </div>
+            </div>
+
+            <form id="weddingForm" class="editor-form">
+                <div class="form-group">
+                    <label>Client ID (Zip ဖိုင်နာမည်အတွက်)</label>
+                    <input type="text" id="f_id" value="phyo-may">
+                </div>
+
+                <div class="form-group">
+                    <label>🎨 Template ဒီဇိုင်း ရွေးချယ်ရန်</label>
+                    <select id="f_theme">
+                        <option value="classic">Loading templates...</option>
+                    </select>
+                </div>
+
+                <!-- (၁) အဖွင့်စာအိတ် သီးသန့် စာသားနှင့် Color Picker များ -->
+                <div class="color-customizer-box" style="background:#fffbeb; border-color:#f59e0b;">
+                    <div class="color-customizer-header">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="f_useEnvCustomColors">
+                            <span>✉️ စာအိတ်ကာလာ သီးသန့်ချိန်ညှိမည်</span>
+                        </label>
+                        <button type="button" id="btnResetEnvColors" class="btn-reset-colors">🔄 မူရင်းစာအိတ်</button>
+                    </div>
+
+                    <div class="cp-section-label">📝 စာအိတ်အတွင်း စာသားများ (အတွင်း Page နှင့် သီးသန့်)</div>
+                    <div class="form-group" style="margin-bottom:8px;">
+                        <label>စာအိတ် ခေါင်းစဉ်</label>
+                        <input type="text" id="f_envSubLabel" value="မင်္ဂလာဧည့်ခံပွဲဖိတ်ကြားလွှာ">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group" style="margin-bottom:8px;">
+                            <label>စာအိတ် သတို့သားအမည် (Win)</label>
+                            <input type="text" id="f_envGroomName">
+                        </div>
+                        <div class="form-group" style="margin-bottom:8px;">
+                            <label>စာအိတ် သတို့သမီးအမည် (Win)</label>
+                            <input type="text" id="f_envBrideName">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group" style="margin-bottom:6px;">
+                            <label>စာအိတ် အောက်ခြေဖိတ်စာ</label>
+                            <input type="text" id="f_envInviteNote" value="ခင်မင်ရင်းနှီးစွာဖြင့် ဖိတ်ကြားအပ်ပါသည်">
+                        </div>
+                        <div class="form-group" style="margin-bottom:6px;">
+                            <label>နှိပ်ရန် အသိပေးစာ (Hint)</label>
+                            <input type="text" id="f_envTapHint" value="✉️ စာအိတ်လေးကို ထိ၍ ဖိတ်စာဖွင့်ပါ">
+                        </div>
+                    </div>
+
+                    <div class="cp-section-label">🎨 စာအိတ်နှင့် စာသား Color Picker များ (သီးသန့်)</div>
+                    <div class="color-picker-grid">
+                        <div class="cp-item"><label>စာအိတ်ကိုယ်ထည်</label><input type="color" id="c_envBody" class="env-color-picker" value="#e2cba0"></div>
+                        <div class="cp-item"><label>အတွင်းကတ်</label><input type="color" id="c_envCard" class="env-color-picker" value="#fffdf8"></div>
+                        <div class="cp-item"><label>ချိပ်တံဆိပ်</label><input type="color" id="c_envSeal" class="env-color-picker" value="#d97706"></div>
+                        <div class="cp-item"><label>ခေါင်းစဉ်စာ</label><input type="color" id="c_envTitleColor" class="env-color-picker" value="#8c6218"></div>
+                        <div class="cp-item"><label>စုံတွဲနာမည်စာ</label><input type="color" id="c_envNameColor" class="env-color-picker" value="#b47b16"></div>
+                        <div class="cp-item"><label>ဖိတ်စာစာသား</label><input type="color" id="c_envNoteColor" class="env-color-picker" value="#4b5563"></div>
+                        <div class="cp-item"><label>Hint စာသား</label><input type="color" id="c_envHintColor" class="env-color-picker" value="#fef08a"></div>
+                    </div>
+                </div>
+
+                <!-- (၂) အတွင်း ဖိတ်စာ Page စိတ်ကြိုက် Color Picker များ -->
+                <div class="color-customizer-box">
+                    <div class="color-customizer-header">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="f_useCustomColors">
+                            <span>🖌️ အတွင်းဖိတ်စာ ကာလာများ ချိန်ညှိမည်</span>
+                        </label>
+                        <button type="button" id="btnResetColors" class="btn-reset-colors">🔄 မူရင်းကာလာ</button>
+                    </div>
+
+                    <div class="cp-section-label">🌈 အပြင်နောက်ခံ Gradient (၃ ရောင်)</div>
+                    <div class="color-picker-grid">
+                        <div class="cp-item"><label>BG ၁</label><input type="color" id="c_bg1" class="color-picker" value="#f5e6c8"></div>
+                        <div class="cp-item"><label>BG ၂</label><input type="color" id="c_bg2" class="color-picker" value="#b7d7c2"></div>
+                        <div class="cp-item"><label>BG ၃</label><input type="color" id="c_bg3" class="color-picker" value="#f4c6ce"></div>
+                    </div>
+
+                    <div class="cp-section-label">💌 ဖိတ်စာကတ် Gradient (၃ ရောင်)</div>
+                    <div class="color-picker-grid">
+                        <div class="cp-item"><label>Card ၁</label><input type="color" id="c_card1" class="color-picker" value="#fffaee"></div>
+                        <div class="cp-item"><label>Card ၂</label><input type="color" id="c_card2" class="color-picker" value="#e2f2e7"></div>
+                        <div class="cp-item"><label>Card ၃</label><input type="color" id="c_card3" class="color-picker" value="#fce8ec"></div>
+                    </div>
+
+                    <div class="cp-section-label">📦 ဖိတ်စာအတွင်းရှိ Box ကာလာများ</div>
+                    <div class="color-picker-grid">
+                        <div class="cp-item"><label>Banner ၁</label><input type="color" id="c_banner1" class="color-picker" value="#fae8c8"></div>
+                        <div class="cp-item"><label>Banner ၂</label><input type="color" id="c_banner2" class="color-picker" value="#bfe0ca"></div>
+                        <div class="cp-item"><label>မိတ်ဆက် Box</label><input type="color" id="c_introBox" class="color-picker" value="#ffffff"></div>
+                        <div class="cp-item"><label>ပွဲအချက်အလက် Box</label><input type="color" id="c_infoBox" class="color-picker" value="#ffffff"></div>
+                        <div class="cp-item"><label>CD / QR Box</label><input type="color" id="c_cdBox" class="color-picker" value="#ffffff"></div>
+                        <div class="cp-item"><label>ဘောင်နှင့်ပန်းခက်</label><input type="color" id="c_border" class="color-picker" value="#c99a3e"></div>
+                    </div>
+
+                    <div class="cp-section-label">✍️ စာသား ၊ Countdown (CD) နှင့် ခလုတ် (Button)</div>
+                    <div class="color-picker-grid">
+                        <div class="cp-item"><label>စာသားအရောင်</label><input type="color" id="c_text" class="color-picker" value="#1f3024"></div>
+                        <div class="cp-item"><label>နာမည်အရောင်</label><input type="color" id="c_name" class="color-picker" value="#d48817"></div>
+                        <div class="cp-item"><label>CD အကွက်</label><input type="color" id="c_cdBg" class="color-picker" value="#3d6349"></div>
+                        <div class="cp-item"><label>CD စာသား</label><input type="color" id="c_cdText" class="color-picker" value="#fdf8ee"></div>
+                        <div class="cp-item"><label>ခလုတ် (Button)</label><input type="color" id="c_btnBg" class="color-picker" value="#3d6349"></div>
+                        <div class="cp-item"><label>ခလုတ်စာသား</label><input type="color" id="c_btnText" class="color-picker" value="#fdf8ee"></div>
+                    </div>
+                </div>
+
+                <!-- ထောင့်လေးထောင့် ပန်းခက်ဒီဇိုင်း ၁၀ မျိုး နှင့် ကာလာ ၁၀ မျိုး -->
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>📐 ထောင့်ပန်းခက်ဒီဇိုင်း (၁၀ မျိုး)</label>
+                        <select id="f_cornerStyle">
+                            <option value="classic-scroll">1. Classic Scroll (ပန်းခက်အခွေ)</option>
+                            <option value="royal-baroque">2. Royal Baroque (တော်ဝင်ကနုတ်)</option>
+                            <option value="myanmar-kanote">3. Myanmar Kanote (မြန်မာကနုတ်)</option>
+                            <option value="rose-vine">4. Rose Vine (နှင်းဆီနွယ်ခက်)</option>
+                            <option value="lotus-petal">5. Sacred Lotus (ကြာပန်းပွင့်ချပ်)</option>
+                            <option value="art-deco">6. Art Deco (မျဉ်းပြိုင်ထောင့်ကွက်)</option>
+                            <option value="hearts-lace">7. Hearts & Lace (အသည်းပုံဇာပန်း)</option>
+                            <option value="botanical-fern">8. Botanical Fern (သစ်ရွက်ခက်)</option>
+                            <option value="starlight-celestial">9. Celestial Stars (လခြမ်းနှင့်ကြယ်)</option>
+                            <option value="double-diamond">10. Double Diamond (စိန်ပွင့်နှစ်ထပ်)</option>
+                            <option value="none">❌ မထည့်ပါ (None)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>🖌️ ပန်းခက် ကာလာ သီးသန့်</label>
+                        <select id="f_cornerColor">
+                            <option value="auto">0. ဘောင်အရောင်အတိုင်း (Auto)</option>
+                            <option value="#d4af37">1. Royal Gold (ရွှေစင်ဝါ)</option>
+                            <option value="#f3e5ab">2. Champagne Gold (ရှန်ပိန်ရွှေနု)</option>
+                            <option value="#e11d48">3. Rose Crimson (နှင်းဆီနီရောင်)</option>
+                            <option value="#f472b6">4. Rose Gold Pink (နှင်းဆီရွှေပန်းရောင်)</option>
+                            <option value="#10b981">5. Emerald Green (မြစိမ်းရောင်)</option>
+                            <option value="#1d4ed8">6. Royal Sapphire (တော်ဝင်နက်ပြာ)</option>
+                            <option value="#ffffff">7. Pearl White (ပုလဲဖြူရောင်)</option>
+                            <option value="#7c3aed">8. Lavender Purple (ခရမ်းရောင်)</option>
+                            <option value="#c2410c">9. Terracotta Bronze (ကြေးနီအုတ်ကြွပ်)</option>
+                            <option value="#1f2937">10. Obsidian Black (အနက်ရောင်)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Website ခေါင်းစဉ် (Page Title)</label>
+                    <input type="text" id="f_pageTitle">
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>အတွင်း Page သတို့သားအမည် (Win)</label>
+                        <input type="text" id="f_groomFancyName">
+                    </div>
+                    <div class="form-group">
+                        <label>အတွင်း Page သတို့သမီးအမည် (Win)</label>
+                        <input type="text" id="f_brideFancyName">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Header ဓာတ်ပုံ ရွေးရန်</label>
+                    <input type="file" id="f_headerImageFile" accept="image/*">
+                </div>
+
+                <!-- PNG ကာတွန်း / အလှဆင်ပုံ ရွေးရန် -->
+            <!-- PNG ကာတွန်း / အလှဆင်ပုံ ၃ နေရာ ရွေးရန် -->
+                <div class="form-group">
+                    <label>🧸 မင်္ဂလာကာတွန်း / အလှဆင်ပုံ (PNG - ၃ နေရာ)</label>
+                    <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap:8px;">
+                        <!-- နေရာ (၁) -->
+                        <div style="text-align:center;">
+                            <small style="font-weight:700; color:#475569;">၁. Header အောက်</small>
+                            <div id="illDropZone1" class="drop-zone" style="padding:8px 4px; font-size:11.5px; margin-top:4px;">
+                                <span>📂 ပုံ (၁) ရွေး/ဆွဲထည့်</span>
+                                <input type="file" id="f_illustrationFile1" accept="image/*" hidden>
+                            </div>
+                            <div id="illPreviewBox1" class="ill-preview-box" style="width:90px; height:90px;" hidden>
+                                <img id="illThumbImg1" src="" alt="Ill 1">
+                                <button type="button" id="btnRemoveIll1" class="thumb-remove">❌</button>
+                            </div>
+                        </div>
+
+                        <!-- နေရာ (၂) -->
+                        <div style="text-align:center;">
+                            <small style="font-weight:700; color:#475569;">၂. အလယ်ပိုင်း</small>
+                            <div id="illDropZone2" class="drop-zone" style="padding:8px 4px; font-size:11.5px; margin-top:4px;">
+                                <span>📂 ပုံ (၂) ရွေး/ဆွဲထည့်</span>
+                                <input type="file" id="f_illustrationFile2" accept="image/*" hidden>
+                            </div>
+                            <div id="illPreviewBox2" class="ill-preview-box" style="width:90px; height:90px;" hidden>
+                                <img id="illThumbImg2" src="" alt="Ill 2">
+                                <button type="button" id="btnRemoveIll2" class="thumb-remove">❌</button>
+                            </div>
+                        </div>
+
+                        <!-- နေရာ (၃) -->
+                        <div style="text-align:center;">
+                            <small style="font-weight:700; color:#475569;">၃. Gallery အပေါ်</small>
+                            <div id="illDropZone3" class="drop-zone" style="padding:8px 4px; font-size:11.5px; margin-top:4px;">
+                                <span>📂 ပုံ (၃) ရွေး/ဆွဲထည့်</span>
+                                <input type="file" id="f_illustrationFile3" accept="image/*" hidden>
+                            </div>
+                            <div id="illPreviewBox3" class="ill-preview-box" style="width:90px; height:90px;" hidden>
+                                <img id="illThumbImg3" src="" alt="Ill 3">
+                                <button type="button" id="btnRemoveIll3" class="thumb-remove">❌</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>မိဘနှင့် မိတ်ဆက်စာသား (Enter ခေါက်၍ ရိုးရိုးရေးနိုင်သည်)</label>
+                    <small style="display:block; color:#475569; font-size:11.5px; margin-bottom:5px; line-height:1.45;">
+                        💡 HTML ကုဒ်ရေးစရာမလိုပါ — Enter ခေါက်လိုက်ရုံဖြင့် စာကြောင်းဆင်းပါမည်။<br>
+                        ✨ သတို့သား/သတို့သမီး အမည်ကို <b>Win Font</b> ဖြင့်ပြလိုလျှင် ရှေ့ဆုံးတွင် <b>@</b> ခံရေးပါ (ဥပမာ - <code>@armifjzdK;rif;[ef</code>)။
+                    </small>
+                    <textarea id="f_hostIntroHTML" rows="8"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>ဆုတောင်းစာ (၁)</label>
+                    <input type="text" id="f_wishes1">
+                </div>
+                <div class="form-group">
+                    <label>ဆုတောင်းစာ (၂)</label>
+                    <input type="text" id="f_wishes2">
+                </div>
+                <div class="form-group">
+                    <label>ဖိတ်ကြားစာ ခေါင်းစဉ်</label>
+                    <input type="text" id="f_inviteHighlight">
+                </div>
+
+                <hr>
+                <div class="form-group">
+                    <label>⏳ Countdown ရေတွက်မည့် ရက်စွဲနှင့် အချိန်</label>
+                    <input type="datetime-local" id="f_targetDate">
+                </div>
+                <div class="form-group">
+                    <label>📅 နေ့စွဲ (ဖိတ်စာတွင် ပြမည့်စာသား)</label>
+                    <input type="text" id="f_date">
+                </div>
+                <div class="form-group">
+                    <label>⏰ အချိန်</label>
+                    <input type="text" id="f_time">
+                </div>
+                <div class="form-group">
+                    <label>🏛️ နေရာ</label>
+                    <input type="text" id="f_venue">
+                </div>
+                <!-- Interactive Map Location Picker -->
+             <div class="form-group" style="background:#eff6ff; border:1.5px solid #93c5fd; border-radius:10px; padding:10px;">
+                 <label style="color:#1e3a8a;">📍 မြေပုံပေါ်မှ တိုက်ရိုက်ရှာဖွေရွေးချယ်ရန်</label>
+                 <div style="display:flex; gap:6px; margin-bottom:6px;">
+                     <input type="text" id="mapSearchInput" placeholder="ဥပမာ - Yangon, Mandalay, ခန်းမအမည်...">
+                     <button type="button" id="btnSearchMap" class="btn secondary" style="white-space:nowrap;">🔍 ရှာမည်</button>
+                 </div>
+                 <div id="adminMapPicker" style="width:100%; height:210px; border-radius:8px; border:1px solid #cbd5e1; z-index:1;"></div>
+                 <small style="display:block; color:#475569; font-size:11px; margin-top:5px;">
+                     💡 နေရာရိုက်ရှာပါ (သို့) မြေပုံပေါ်တွင် လိုချင်သောနေရာကို <b>တစ်ချက်နှိပ် (Click)</b> လိုက်ရုံဖြင့် အောက်ပါ Link ၂ ခုလုံး အလိုအလျောက် ပြည့်သွားပါမည်။
+                 </small>
+             </div>
+                <div class="form-group">
+                    <label>Google Map Embed URL (src)</label>
+                    <input type="text" id="f_mapEmbedUrl">
+                </div>
+                <div class="form-group">
+                    <label>Google Map Direct Link</label>
+                    <input type="text" id="f_mapDirectLink">
+                </div>
+
+                <hr>
+                <div class="form-group">
+                    <label>🖼️ Gallery ဓာတ်ပုံများ</label>
+                    <label class="btn-add-photo">
+                        ➕ ဓာတ်ပုံ ရွေးရန် / ထပ်ပေါင်းထည့်ရန်
+                        <input type="file" id="f_galleryFiles" accept="image/*" multiple hidden>
+                    </label>
+                    <div class="gallery-meta">
+                        <small id="galleryCount" style="color:#475569;">ဓာတ်ပုံ 0 ပုံ</small>
+                        <button type="button" id="btnClearGallery" class="btn-clear-all" hidden>🗑️ အားလုံးဖျက်မည်</button>
+                    </div>
+                    <div id="galleryPreviewGrid" class="thumb-grid"></div>
+                </div>
+                <!-- နောက်ခံသီချင်း (BGM) ဆွဲတင်ရန် -->
+                <div class="form-group">
+                    <label>🎵 နောက်ခံသီချင်း (BGM) ထည့်ရန် (MP3 / M4A / WAV)</label>
+                    <div id="musicDropZone" class="drop-zone" style="border-color:#10b981; background:#ecfdf5; color:#065f46;" title="နှိပ်၍ရွေးပါ (သို့) သီချင်းဖိုင် ဆွဲထည့်ပါ">
+                        <span>🎶 သီချင်းဖိုင် ရွေးရန် (သို့) ဒီနေရာသို့ ဆွဲထည့်ပါ</span>
+                        <input type="file" id="f_musicFile" accept="audio/*" hidden>
+                    </div>
+                    <div id="musicPreviewBox" style="margin-top:8px; padding:8px 10px; background:#f8fafc; border:1px solid #cbd5e1; border-radius:8px;" hidden>
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; gap:6px;">
+                            <small id="musicFileName" style="font-weight:700; color:#0f172a; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;"></small>
+                            <button type="button" id="btnRemoveMusic" class="btn-clear-all" style="flex-shrink:0;">❌ မူရင်းသီချင်းပြန်ထားမည်</button>
+                        </div>
+                        <audio id="adminAudioPreview" controls style="width:100%; height:32px;"></audio>
+                    </div>
+                </div>
+                <hr>
+                <!-- Mobile Pay QR လက်ဖွဲ့အပိုင်း -->
+                <div class="gift-editor-box">
+                    <label style="color:#0f172a; font-size:14px;">💳 Mobile Pay လက်ဖွဲ့ QR အပိုင်း (Optional)</label>
+                    
+                    <div class="form-group" style="margin-top:8px;">
+                        <label>QR အပေါ်စာသား (ပြင်ရေးနိုင်သည် / မလိုလျှင် ဖျက်ထားနိုင်သည်)</label>
+                        <textarea id="f_giftTopText" rows="2">Mobile Pay များဖြင့် လက်ဖွဲ့လိုပါက အောက်ပါ QR များကို စကန်ဖတ်၍ လက်ဖွဲ့နိုင်ပါသည်။</textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label>QR ပုံများ ထည့်ရန် (Choose File)</label>
+                        <input type="file" id="f_qrFiles" accept="image/*" multiple>
+                        <div class="gallery-meta">
+                            <small id="qrCount" style="color:#475569;">QR ပုံ 0 ပုံ</small>
+                            <button type="button" id="btnClearQr" class="btn-clear-all" hidden>🗑️ QR အားလုံးဖျက်မည်</button>
+                        </div>
+                        <div id="qrPreviewGrid" class="thumb-grid"></div>
+                    </div>
+
+                    <div class="form-group" style="margin-bottom:0;">
+                        <label>QR အောက်စာသား (ဥပမာ - ဖုန်းနံပါတ် / အကောင့်နာမည် / ကျေးဇူးတင်စကား)</label>
+                        <textarea id="f_giftBottomText" rows="2" placeholder="ဥပမာ - KBZPay / WavePay : 09-xxxxxxxxx (မောင်ဖြိုးမင်းဟန်)"></textarea>
+                    </div>
+                </div>
+            </form>
+        </aside>
+
+        <!-- ညာဘက်ခြမ်း - Live Preview -->
+        <main class="preview-panel">
+            <div class="preview-toolbar">
+                <span>Live Preview</span>
+                <div style="display:flex; gap:6px; align-items:center;">
+                    <button id="btnReplayEnvelope" type="button" class="btn small" title="အဖွင့်စာအိတ်ကို ပြန်ကြည့်မည်">✉️ စာအိတ်ပြန်ကြည့်မယ်</button>
+                    <button id="btnMobileView" type="button" class="btn small active">📱 Mobile</button>
+                    <button id="btnDesktopView" type="button" class="btn small">💻 Desktop</button>
+                </div>
+            </div>
+            <div class="preview-stage">
+                <iframe id="previewFrame" src="../templates/classic/index.html" class="mobile-view"></iframe>
+            </div>
+        </main>
+    </div>
+
+    <script src="admin.js"></script>
+</body>
+</html>

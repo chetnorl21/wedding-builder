@@ -1,0 +1,260 @@
+[
+  {
+    "id": "classic",
+    "name": "1. Classic Garden (စိမ်းနု & ရွှေအို)",
+    "folder": "classic",
+    "defaultColors": {
+      "envBody": "#e2cba0", "envCard": "#fffdf8", "envSeal": "#d97706",
+      "envTitleColor": "#8c6218", "envNameColor": "#b47b16", "envNoteColor": "#4b5563", "envHintColor": "#fef08a",
+      "bg1": "#f5e6c8", "bg2": "#b7d7c2", "bg3": "#f4c6ce",
+      "card1": "#fffaee", "card2": "#e2f2e7", "card3": "#fce8ec",
+      "banner1": "#fae8c8", "banner2": "#bfe0ca",
+      "introBox": "#ffffff", "infoBox": "#ffffff", "cdBox": "#ffffff",
+      "border": "#c99a3e", "text": "#1f3024", "name": "#d48817",
+      "cdBg": "#3d6349", "cdText": "#fdf8ee", "btnBg": "#3d6349", "btnText": "#fdf8ee"
+    }
+  },
+  {
+    "id": "royal",
+    "name": "2. Royal Sapphire (နက်ပြာ & ရွှေစင် - နှစ်ထပ်ဘောင်)",
+    "folder": "classic",
+    "defaultColors": {
+      "envBody": "#1e3a8a", "envCard": "#fffbeb", "envSeal": "#eab308",
+      "envTitleColor": "#78350f", "envNameColor": "#92400e", "envNoteColor": "#374151", "envHintColor": "#fef08a",
+      "bg1": "#040d21", "bg2": "#102c66", "bg3": "#1e489c",
+      "card1": "#0b1c42", "card2": "#143069", "card3": "#081430",
+      "banner1": "#0b1f4d", "banner2": "#2554b0",
+      "introBox": "#132a5c", "infoBox": "#132a5c", "cdBox": "#132a5c",
+      "border": "#eab308", "text": "#f1f5f9", "name": "#fde047",
+      "cdBg": "#facc15", "cdText": "#040d21", "btnBg": "#facc15", "btnText": "#040d21"
+    }
+  },
+  {
+    "id": "deluxe",
+    "name": "3. Rose Petal Deluxe (နှင်းဆီပန်းရောင် - မုခ်ဦးပုံ & အဝိုင်း CD)",
+    "folder": "classic",
+    "defaultColors": {
+      "envBody": "#fbcfe8", "envCard": "#fff8fa", "envSeal": "#db2777",
+      "envTitleColor": "#831843", "envNameColor": "#be185d", "envNoteColor": "#4b5563", "envHintColor": "#fbcfe8",
+      "bg1": "#ffc2d4", "bg2": "#ffd1b3", "bg3": "#f9a8d4",
+      "card1": "#fff4f8", "card2": "#ffe0ec", "card3": "#ffebe0",
+      "banner1": "#fbcfe8", "banner2": "#fed7aa",
+      "introBox": "#ffffff", "infoBox": "#ffffff", "cdBox": "#ffffff",
+      "border": "#db2777", "text": "#4a152c", "name": "#be185d",
+      "cdBg": "#f43f5e", "cdText": "#ffffff", "btnBg": "#f43f5e", "btnText": "#ffffff"
+    }
+  },
+  {
+    "id": "luxury",
+    "name": "4. Noir Gold Luxury (အနက်ရောင် & ရွှေရည် - ဘဲဥပုံ Portrait)",
+    "folder": "classic",
+    "defaultColors": {
+      "envBody": "#27272a", "envCard": "#fffbeb", "envSeal": "#f59e0b",
+      "envTitleColor": "#92400e", "envNameColor": "#b45309", "envNoteColor": "#3f3f46", "envHintColor": "#fde047",
+      "bg1": "#000000", "bg2": "#423116", "bg3": "#09090b",
+      "card1": "#161310", "card2": "#241c12", "card3": "#0a0908",
+      "banner1": "#18181b", "banner2": "#3d2e14",
+      "introBox": "#1f1b16", "infoBox": "#1f1b16", "cdBox": "#1f1b16",
+      "border": "#f59e0b", "text": "#f4f4f5", "name": "#fde047",
+      "cdBg": "#fbbf24", "cdText": "#09090b", "btnBg": "#fbbf24", "btnText": "#09090b"
+    }
+  },
+  {
+    "id": "emerald",
+    "name": "5. Emerald Palace (မြစိမ်းရင့် - မုခ်ဦးအခုံး Card)",
+    "folder": "classic",
+    "defaultColors": {
+      "envBody": "#065f46", "envCard": "#ecfdf5", "envSeal": "#d97706",
+      "envTitleColor": "#064e3b", "envNameColor": "#047857", "envNoteColor": "#374151", "envHintColor": "#fde68a",
+      "bg1": "#022c22", "bg2": "#047857", "bg3": "#0d9488",
+      "card1": "#064e3b", "card2": "#0d6658", "card3": "#032c26",
+      "banner1": "#044e3b", "banner2": "#10b981",
+      "introBox": "#0a5c48", "infoBox": "#0a5c48", "cdBox": "#0a5c48",
+      "border": "#fcd34d", "text": "#ecfdf5", "name": "#fde047",
+      "cdBg": "#f59e0b", "cdText": "#ffffff", "btnBg": "#f59e0b", "btnText": "#ffffff"
+    }
+  },
+  {
+    "id": "ruby",
+    "name": "6. Myanmar Royal Ruby (မြန်မာ့ရိုးရာ ပတ္တမြားနီ & ရွှေ)",
+    "folder": "classic",
+    "defaultColors": {
+      "envBody": "#991b1b", "envCard": "#fffdf7", "envSeal": "#d97706",
+      "envTitleColor": "#7f1d1d", "envNameColor": "#b91c1c", "envNoteColor": "#4b5563", "envHintColor": "#fef08a",
+      "bg1": "#450a0a", "bg2": "#991b1b", "bg3": "#dc2626",
+      "card1": "#881313", "card2": "#fffdf7", "card3": "#fef3c7",
+      "banner1": "#991b1b", "banner2": "#e11d48",
+      "introBox": "#ffffff", "infoBox": "#ffffff", "cdBox": "#ffffff",
+      "border": "#d97706", "text": "#450a0a", "name": "#b91c1c",
+      "cdBg": "#b91c1c", "cdText": "#fef08a", "btnBg": "#b91c1c", "btnText": "#fef08a"
+    }
+  },
+  {
+    "id": "ivory",
+    "name": "7. Editorial Ivory (ပုလဲဖြူ & သဲနုရောင် - Magazine Style)",
+    "folder": "classic",
+    "defaultColors": {
+      "envBody": "#e7e5e4", "envCard": "#ffffff", "envSeal": "#78716c",
+      "envTitleColor": "#292524", "envNameColor": "#44403c", "envNoteColor": "#57534e", "envHintColor": "#fafaf9",
+      "bg1": "#f5f5f4", "bg2": "#e7e5e4", "bg3": "#d6d3d1",
+      "card1": "#ffffff", "card2": "#fafaf9", "card3": "#f5f5f4",
+      "banner1": "#f5f5f4", "banner2": "#e7e5e4",
+      "introBox": "#fafaf9", "infoBox": "#fafaf9", "cdBox": "#fafaf9",
+      "border": "#78716c", "text": "#292524", "name": "#292524",
+      "cdBg": "#ffffff", "cdText": "#1c1917", "btnBg": "#292524", "btnText": "#ffffff"
+    }
+  },
+  {
+    "id": "lavender",
+    "name": "8. Lavender Twilight (ခရမ်းနု & ငွေရောင် - အဝိုင်း CD)",
+    "folder": "classic",
+    "defaultColors": {
+      "envBody": "#ddd6fe", "envCard": "#fdfaff", "envSeal": "#7c3aed",
+      "envTitleColor": "#4c1d95", "envNameColor": "#6d28d9", "envNoteColor": "#4b5563", "envHintColor": "#f3e8ff",
+      "bg1": "#e9d5ff", "bg2": "#c4b5fd", "bg3": "#f0abfc",
+      "card1": "#ffffff", "card2": "#ede9fe", "card3": "#fae8ff",
+      "banner1": "#ddd6fe", "banner2": "#f5d0fe",
+      "introBox": "#ffffff", "infoBox": "#ffffff", "cdBox": "#ffffff",
+      "border": "#7c3aed", "text": "#2e1065", "name": "#6d28d9",
+      "cdBg": "#8b5cf6", "cdText": "#ffffff", "btnBg": "#8b5cf6", "btnText": "#ffffff"
+    }
+  },
+  {
+    "id": "terracotta",
+    "name": "9. Sunset Terracotta (အုတ်ကြွပ်နီ & လိမ္မော်နု - မုခ်ဦးပုံ)",
+    "folder": "classic",
+    "defaultColors": {
+      "envBody": "#fed7aa", "envCard": "#fffaf5", "envSeal": "#c2410c",
+      "envTitleColor": "#7c2d12", "envNameColor": "#c2410c", "envNoteColor": "#4b5563", "envHintColor": "#ffedd5",
+      "bg1": "#fed7aa", "bg2": "#fdba74", "bg3": "#fca5a5",
+      "card1": "#fffaf5", "card2": "#ffedd5", "card3": "#fee2e2",
+      "banner1": "#fed7aa", "banner2": "#fecaca",
+      "introBox": "#ffffff", "infoBox": "#ffffff", "cdBox": "#ffffff",
+      "border": "#c2410c", "text": "#431407", "name": "#c2410c",
+      "cdBg": "#ea580c", "cdText": "#ffffff", "btnBg": "#ea580c", "btnText": "#ffffff"
+    }
+  },
+  {
+    "id": "celestial",
+    "name": "10. Celestial Starlight (ပင်လယ်စိမ်း & Rose Gold - Faded)",
+    "folder": "classic",
+    "defaultColors": {
+      "envBody": "#1e1b4b", "envCard": "#f8fafc", "envSeal": "#ec4899",
+      "envTitleColor": "#1e1b4b", "envNameColor": "#be185d", "envNoteColor": "#475569", "envHintColor": "#fbcfe8",
+      "bg1": "#06283d", "bg2": "#0f766e", "bg3": "#312e81",
+      "card1": "#0a2e44", "card2": "#1c2352", "card3": "#0f172a",
+      "banner1": "#4c1d95", "banner2": "#0f766e",
+      "introBox": "#143354", "infoBox": "#143354", "cdBox": "#143354",
+      "border": "#f472b6", "text": "#f0f9ff", "name": "#fbcfe8",
+      "cdBg": "#ec4899", "cdText": "#ffffff", "btnBg": "#ec4899", "btnText": "#ffffff"
+    }
+  },
+  {
+    "id": "sakura",
+    "name": "11. Sakura Blossom (စာကူရာပန်းရောင်)",
+    "folder": "classic",
+    "defaultColors": {
+      "envBody": "#fecdd3", "envCard": "#fff9fa", "envSeal": "#e11d48",
+      "envTitleColor": "#881337", "envNameColor": "#c9184a", "envNoteColor": "#4b5563", "envHintColor": "#ffe4e6",
+      "bg1": "#ffccd5", "bg2": "#fff0f3", "bg3": "#ff8fa3",
+      "card1": "#ffffff", "card2": "#ffe5ec", "card3": "#ffc2d1",
+      "banner1": "#ffb3c1", "banner2": "#ffe5ec",
+      "introBox": "#ffffff", "infoBox": "#ffffff", "cdBox": "#ffffff",
+      "border": "#e11d48", "text": "#590d22", "name": "#c9184a",
+      "cdBg": "#e11d48", "cdText": "#ffffff", "btnBg": "#e11d48", "btnText": "#ffffff"
+    }
+  },
+  {
+    "id": "golden-lotus",
+    "name": "12. Golden Lotus (ရွှေကြာပန်း & နံ့သာရွှေဝါ)",
+    "folder": "classic",
+    "defaultColors": {
+      "envBody": "#fde68a", "envCard": "#fffdf7", "envSeal": "#b45309",
+      "envTitleColor": "#78350f", "envNameColor": "#b45309", "envNoteColor": "#4b5563", "envHintColor": "#fef3c7",
+      "bg1": "#fef08a", "bg2": "#f59e0b", "bg3": "#d97706",
+      "card1": "#fffbeb", "card2": "#fef3c7", "card3": "#fde68a",
+      "banner1": "#fde68a", "banner2": "#fbbf24",
+      "introBox": "#ffffff", "infoBox": "#ffffff", "cdBox": "#ffffff",
+      "border": "#b45309", "text": "#451a03", "name": "#b45309",
+      "cdBg": "#d97706", "cdText": "#ffffff", "btnBg": "#d97706", "btnText": "#ffffff"
+    }
+  },
+  {
+    "id": "ocean-breeze",
+    "name": "13. Santorini Ocean (ပင်လယ်ပြာ & မိုးပြာ)",
+    "folder": "classic",
+    "defaultColors": {
+      "envBody": "#bae6fd", "envCard": "#f8fcff", "envSeal": "#0284c7",
+      "envTitleColor": "#0c4a6e", "envNameColor": "#0369a1", "envNoteColor": "#4b5563", "envHintColor": "#e0f2fe",
+      "bg1": "#bae6fd", "bg2": "#38bdf8", "bg3": "#0284c7",
+      "card1": "#ffffff", "card2": "#e0f2fe", "card3": "#bae6fd",
+      "banner1": "#bae6fd", "banner2": "#7dd3fc",
+      "introBox": "#ffffff", "infoBox": "#ffffff", "cdBox": "#ffffff",
+      "border": "#0284c7", "text": "#0c4a6e", "name": "#0369a1",
+      "cdBg": "#0284c7", "cdText": "#ffffff", "btnBg": "#0284c7", "btnText": "#ffffff"
+    }
+  },
+  {
+    "id": "burgundy-velvet",
+    "name": "14. Burgundy Velvet (ဝိုင်နီရင့်ရောင် & နှင်းဆီရွှေ)",
+    "folder": "classic",
+    "defaultColors": {
+      "envBody": "#6b1433", "envCard": "#fff5f7", "envSeal": "#e11d48",
+      "envTitleColor": "#4c0519", "envNameColor": "#881337", "envNoteColor": "#4b5563", "envHintColor": "#fecdd3",
+      "bg1": "#2b0916", "bg2": "#6b1433", "bg3": "#881337",
+      "card1": "#4c0e25", "card2": "#691432", "card3": "#2d0816",
+      "banner1": "#881337", "banner2": "#be123c",
+      "introBox": "#5c142e", "infoBox": "#5c142e", "cdBox": "#5c142e",
+      "border": "#fda4af", "text": "#fff1f2", "name": "#fecdd3",
+      "cdBg": "#fda4af", "cdText": "#2b0916", "btnBg": "#fda4af", "btnText": "#2b0916"
+    }
+  },
+  {
+    "id": "mint-pearl",
+    "name": "15. Tiffany Mint Pearl (Tiffany စိမ်းပြာ & ပုလဲ)",
+    "folder": "classic",
+    "defaultColors": {
+      "envBody": "#99f6e4", "envCard": "#f8fffe", "envSeal": "#0d9488",
+      "envTitleColor": "#115e59", "envNameColor": "#0f766e", "envNoteColor": "#4b5563", "envHintColor": "#ccfbf1",
+      "bg1": "#99f6e4", "bg2": "#2dd4bf", "bg3": "#ccfbf1",
+      "card1": "#ffffff", "card2": "#f0fdfa", "card3": "#ccfbf1",
+      "banner1": "#99f6e4", "banner2": "#5eead4",
+      "introBox": "#ffffff", "infoBox": "#ffffff", "cdBox": "#ffffff",
+      "border": "#0d9488", "text": "#134e4a", "name": "#0f766e",
+      "cdBg": "#0d9488", "cdText": "#ffffff", "btnBg": "#0d9488", "btnText": "#ffffff"
+    }
+  },
+  
+  {
+    "id": "champagne-silk",
+    "name": "16. Champagne Silk Editorial (ရှန်ပိန်ပိုးသား & မုခ်ဦးဒီဇိုင်း)",
+    "folder": "champagne-silk",
+    "defaultColors": {
+      "envBody": "#dec496",
+      "envCard": "#fffefb",
+      "envSeal": "#b8893b",
+      "envTitleColor": "#7c5112",
+      "envNameColor": "#9e6b1b",
+      "envNoteColor": "#4a351e",
+      "envHintColor": "#fde68a",
+      "bg1": "#f3e7d3",
+      "bg2": "#e7d3b5",
+      "bg3": "#f6ebe0",
+      "card1": "#fffcf7",
+      "card2": "#faf2e5",
+      "card3": "#fff9f2",
+      "banner1": "#f7ead2",
+      "banner2": "#fffaf0",
+      "introBox": "#ffffff",
+      "infoBox": "#ffffff",
+      "cdBox": "#ffffff",
+      "border": "#b8893b",
+      "text": "#3a2918",
+      "name": "#9e6b1b",
+      "cdBg": "#5c4018",
+      "cdText": "#fdf6e7",
+      "btnBg": "#6e4b19",
+      "btnText": "#fdf6e7"
+    }
+  }
+]

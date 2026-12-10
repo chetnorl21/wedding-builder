@@ -1,0 +1,33 @@
+{
+  "id": "sample-wedding",
+  "theme": "classic",
+  "pageTitle": "မောင်အောင်မင်းခန့် နှင့် မသီရိမေ တို့၏ မင်္ဂလာဧည့်ခံပွဲဖိတ်ကြားလွှာ",
+  "headerImage": "../../assets/sample/header.jpg",
+  "groomFancyName": "armifatmifrif;cefY",
+  "brideFancyName": "roD&dar",
+  "envelope": {
+    "subLabel": "မင်္ဂလာဧည့်ခံပွဲဖိတ်ကြားလွှာ",
+    "groomName": "armifatmifrif;cefY",
+    "brideName": "roD&dar",
+    "inviteNote": "ခင်မင်ရင်းနှီးစွာဖြင့် ဖိတ်ကြားအပ်ပါသည်",
+    "tapHint": "✉️ စာအိတ်လေးကို ထိ၍ ဖိတ်စာဖွင့်ပါ"
+  },
+  "hostIntroHTML": "ရန်ကုန်မြို့၊ ဗဟန်းမြို့နယ်နေ\nဦးကျော်ဇေယျ + ဒေါ်ခင်မေသန်း တို့၏ သားကြီး\n@armifatmifrif;cefY\n(B.E. Civil)\nနှင့်\nမန္တလေးမြို့၊ ချမ်းအေးသာစံမြို့နယ်နေ\nဦးမြင့်အောင် + ဒေါ်စန်းစန်းဝင်း တို့၏ သမီးထွေး\n@roD&dar\n(M.B.A)\nတို့၏\nမင်္ဂလာဧည့်ခံပွဲ သို့ ကြွရောက်ချီးမြှင့်ပေးပါရန်",
+  "wishes1": "မင်္ဂလာကျက်သရေ အပေါင်းနှင့် ပြည့်စုံသော နေ့ရက်လေးများ",
+  "wishes2": "ဖြစ်ပါစေကြောင်း ဆုမွန်ကောင်းတောင်း၍",
+  "inviteHighlight": "ခင်မင်ရင်းနှီးစွာဖြင့် ဖိတ်ကြားအပ်ပါသည်",
+  "event": {
+    "targetDate": "2027-01-01T09:00",
+    "date": "၁၃၈၈ ခုနှစ်၊ နတ်တော်လပြည့်ကျော် (၈) ရက်။ (1.1.2027) သောကြာနေ့။",
+    "time": "နံနက် (၉:၀၀) နာရီမှ (၁၁:၀၀) နာရီအထိ",
+    "venue": "မင်္ဂလာခန်းမကြီး၊ ရန်ကုန်မြို့။",
+    "mapEmbedUrl": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3819.167!2d96.156!3d16.805!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTbCsDQ4JzE4LjAiTiA5NsKwMDknMjEuNiJF!5e0!3m2!1sen!2smm!4v1700000000000!5m2!1sen!2smm",
+    "mapDirectLink": "https://maps.google.com"
+  },
+  "photos": [
+    "../../assets/sample/photo (1).JPG",
+    "../../assets/sample/photo (2).JPG",
+    "../../assets/sample/photo (3).JPG"
+  ],
+  "music": "../../assets/music/bgm.mp3"
+}

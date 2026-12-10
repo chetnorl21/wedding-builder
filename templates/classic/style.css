@@ -1,0 +1,1758 @@
+@font-face {
+    font-family: 'Win';
+    src: url('../../assets/fonts/Win.TTF') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+}
+
+@keyframes gradientFlow {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+@keyframes floatSlow {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-6px); }
+}
+
+body {
+    font-family: 'Pyidaungsu', 'Myanmar Text', 'Noto Sans Myanmar', system-ui, sans-serif;
+    background-attachment: fixed;
+    background-size: 240% 240%;
+    animation: gradientFlow 12s ease infinite;
+    display: flex;
+    justify-content: center;
+    min-height: 100vh;
+}
+
+body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url('../../assets/icons/birds_blur.png');
+    background-size: cover;
+    background-position: center;
+    filter: blur(3px) opacity(0.16);
+    pointer-events: none;
+    z-index: -1;
+}
+
+.bgm-prompt {
+    position: fixed;
+    left: 50%;
+    bottom: 18px;
+    transform: translateX(-50%);
+    z-index: 10000;
+    background: rgba(15, 23, 42, 0.90);
+    color: #fdf8ee;
+    border: 1.5px solid rgba(234, 179, 8, 0.8);
+    padding: 10px 20px;
+    border-radius: 999px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: opacity 220ms ease;
+}
+.bgm-prompt.hidden { opacity: 0; pointer-events: none; }
+
+.bgm-toggle {
+    position: fixed;
+    right: 14px;
+    bottom: 14px;
+    z-index: 10001;
+    width: 44px;
+    height: 44px;
+    border-radius: 999px;
+    border: 1.5px solid rgba(234, 179, 8, 0.85);
+    background: rgba(253, 248, 238, 0.95);
+    font-size: 18px;
+    cursor: pointer;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.25);
+}
+
+.heart {
+    position: fixed;
+    top: -10vh;
+    user-select: none;
+    pointer-events: none;
+    z-index: 9999;
+    animation: fall linear forwards;
+}
+@keyframes fall {
+    0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+}
+
+/* Base Container (Flex Column enables section reordering per template) */
+.container {
+    width: 600px;
+    max-width: 600px;
+    display: flex;
+    flex-direction: column;
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    text-align: center;
+    margin: 24px auto;
+    padding-bottom: 26px;
+    overflow: hidden;
+    position: relative;
+    transition: all 0.35s ease;
+}
+
+/* 4-Corner Ornamental SVG Frames */
+.corner-ornament {
+    position: absolute;
+    width: 94px;
+    height: 94px;
+    color: var(--ornament-color, #c9a24e);
+    opacity: 0.88;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.22));
+    pointer-events: none;
+    z-index: 5;
+    transition: color 0.25s ease;
+}
+.corner-ornament svg { width: 100%; height: 100%; display: block; }
+.corner-tl { top: 8px; left: 8px; }
+.corner-tr { top: 8px; right: 8px; transform: scaleX(-1); }
+.corner-bl { bottom: 8px; left: 8px; transform: scaleY(-1); }
+.corner-br { bottom: 8px; right: 8px; transform: scale(-1, -1); }
+
+/* PNG Wedding Cartoon / Illustration */
+.wedding-illustration {
+    width: 240px;
+    max-width: 80%;
+    height: auto;
+    margin: 8px auto 12px;
+    align-self: center;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    animation: floatSlow 4s ease-in-out infinite;
+}
+.wedding-illustration .illustration-img {
+    width: 100%;
+    max-height: 220px;
+    object-fit: contain;
+    display: block;
+    filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.18));
+}
+
+.header { width: 100%; }
+.header-img {
+    width: 100%;
+    height: auto;
+    display: block;
+    transition: all 0.35s ease;
+}
+.header-title { padding: 22px 20px 10px; }
+
+.header-title h1.fancy-name {
+    font-size: 58px;
+    font-family: 'Win', 'Pyidaungsu', 'Myanmar Text', sans-serif;
+    font-weight: 500;
+    margin: 6px 0;
+    line-height: 1.25;
+}
+
+.heart-icon {
+    width: 92px;
+    height: 92px;
+    margin: 6px auto;
+    background: url('../../assets/icons/heart_icon.png') center/contain no-repeat;
+}
+
+.title-with-icons {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    margin: 14px 0 6px;
+    padding: 8px 16px;
+    gap: 10px;
+}
+
+.invite-title {
+    font-size: 25px;
+    font-weight: 700;
+    margin: 0;
+    white-space: nowrap;
+}
+
+.bird-icon {
+    width: 70px;
+    height: 70px;
+    background: url('../../assets/icons/birds_blur.png') center/cover no-repeat;
+    border-radius: 50%;
+}
+.left-bird { transform: scaleX(-1); }
+
+.content { width: 100%; padding: 14px 26px 20px; line-height: 1.8; font-size: 16px; }
+
+.host-intro {
+    margin: 6px 0 20px;
+    padding: 18px 16px;
+    font-size: 16px;
+}
+.host-intro p { margin: 6px 0; }
+.host-intro .name-line { font-size: 22px; font-weight: 700; margin-top: 10px; }
+.host-intro .and-line { font-size: 18px; font-weight: 700; margin: 10px 0; }
+.host-intro .quote { font-weight: 700; }
+.host-intro .latin { font-weight: 700; }
+
+.wishes { font-size: 20px; font-weight: 700; margin: 5px 0; }
+.invitation-highlight { font-size: 28px; margin: 18px 0 24px; font-weight: 700; }
+
+.info-box {
+    padding: 18px;
+    text-align: left;
+    margin-top: 18px;
+    font-size: 16px;
+}
+.info-box p { margin: 8px 0; }
+
+hr {
+    width: 420px;
+    max-width: 85%;
+    align-self: center;
+    border: none;
+    height: 1.5px;
+    background: linear-gradient(to right, transparent, var(--border-gold, #c9a24e), transparent);
+    margin: 28px auto;
+    position: relative;
+    overflow: visible;
+}
+hr::after {
+    content: '❧ ❤ ❧';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    padding: 0 12px;
+    font-size: 14px;
+    color: var(--ornament-color, #c9a24e);
+    background: var(--divider-bg, #fdfaf3);
+    border-radius: 999px;
+}
+
+.gallery-title { font-size: 22px; font-weight: 700; margin: 18px 0 12px; padding: 0 12px; }
+.swiper-container { width: 92%; align-self: center; margin: 20px auto; border-radius: 14px; overflow: hidden; border: 2px solid var(--border-gold, #c9a24e); }
+.swiper-img { width: 100%; height: auto; max-height: 520px; object-fit: contain; display: block; }
+
+.map-container { width: 100%; padding: 0 20px 16px; }
+.map-container iframe { width: 100%; height: 280px; border-radius: 12px; border: 2px solid var(--border-gold, #c9a24e); }
+
+.map-link {
+    display: inline-block;
+    align-self: center;
+    padding: 12px 28px;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 700;
+    margin: 10px 0 14px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+    transition: transform 0.2s ease;
+}
+.map-link:hover { transform: translateY(-2px); }
+
+/* Mobile Pay QR Gift Section */
+.gift-section {
+    width: 90%;
+    align-self: center;
+    margin: 10px auto 20px;
+    padding: 20px 18px;
+    text-align: center;
+}
+.gift-top-text {
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.7;
+    margin: 0 0 14px;
+    white-space: pre-line;
+}
+.gift-qr-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px;
+    margin: 14px 0;
+}
+.gift-qr-card {
+    width: 175px;
+    background: #ffffff;
+    padding: 10px;
+    border-radius: 12px;
+    border: 1.5px solid var(--border-gold, #c9a24e);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+}
+.gift-qr-card img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 6px;
+}
+.gift-bottom-text {
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.7;
+    margin: 12px 0 0;
+    white-space: pre-line;
+}
+
+.scroll-fade { opacity: 0; transform: translateY(18px); transition: 0.7s ease-out; }
+.scroll-fade.visible { opacity: 1; transform: translateY(0); }
+
+/* Mobile Scaling */
+@media (max-width: 620px) {
+    body { display: block; padding: 8px 0; }
+    .container {
+        width: 600px;
+        max-width: 600px;
+        margin: 0 auto;
+        --scale: calc((100vw - 16px) / 600px);
+        zoom: var(--scale);
+    }
+}
+
+/* Countdown Base */
+.countdown-box { margin-top: 20px; padding: 16px 14px; }
+.countdown-title { margin: 0 0 12px; font-size: 16px; font-weight: 700; }
+.countdown-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.cd-item { padding: 10px 4px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.cd-num { font-size: 26px; font-weight: 700; line-height: 1.2; }
+.cd-label { font-size: 13px; opacity: 0.92; margin-top: 2px; }
+
+
+/* =========================================================================
+   1. CLASSIC GARDEN (Traditional Centered Vertical Card)
+   ========================================================================= */
+body[data-theme="classic"] {
+    background-image: linear-gradient(135deg, #f5e6c8 0%, #b7d7c2 50%, #f4c6ce 100%);
+    --border-gold: #c99a3e;
+    --ornament-color: #b48228;
+    --divider-bg: #f8f5ec;
+}
+body[data-theme="classic"] .container {
+    background: linear-gradient(160deg, rgba(255, 250, 238, 0.92) 0%, rgba(226, 242, 231, 0.90) 50%, rgba(252, 232, 236, 0.92) 100%);
+    border-radius: 22px;
+    border: 2px solid var(--border-gold);
+    box-shadow: 0 20px 50px rgba(44, 68, 52, 0.22);
+    color: #1f3024;
+}
+body[data-theme="classic"] .fancy-name {
+    color: #d48817;
+    text-shadow: -2px -2px 0 #fff, 2px -2px 0 #fff, -2px 2px 0 #fff, 2px 2px 0 #fff, 0 4px 12px rgba(65, 48, 15, 0.25);
+}
+body[data-theme="classic"] .title-with-icons {
+    border-radius: 999px;
+    background: linear-gradient(135deg, #fae8c8 0%, #bfe0ca 100%);
+    border: 1.5px solid var(--border-gold);
+    color: #1f3024;
+}
+body[data-theme="classic"] .host-intro,
+body[data-theme="classic"] .info-box,
+body[data-theme="classic"] .countdown-box,
+body[data-theme="classic"] .gift-section {
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.88);
+    border: 1.5px solid rgba(201, 154, 62, 0.55);
+}
+body[data-theme="classic"] .name-line,
+body[data-theme="classic"] .quote,
+body[data-theme="classic"] .countdown-title { color: #9c6b14; }
+body[data-theme="classic"] .invitation-highlight { color: #1659be; }
+body[data-theme="classic"] .cd-item {
+    border-radius: 12px;
+    background: linear-gradient(135deg, #3d6349, #223b2a);
+    color: #fdf8ee;
+    border: 1.5px solid var(--border-gold);
+}
+body[data-theme="classic"] .map-link {
+    border-radius: 999px;
+    background: linear-gradient(135deg, #3d6349, #223b2a);
+    color: #fdf8ee;
+    border: 1.5px solid var(--border-gold);
+}
+
+
+/* =========================================================================
+   2. ROYAL SAPPHIRE (Full-Bleed Hero Poster Overlay + Octagon Cut Badges)
+   ========================================================================= */
+body[data-theme="royal"] {
+    background-image: linear-gradient(135deg, #040d21 0%, #102c66 50%, #1e489c 100%);
+    --border-gold: #eab308;
+    --ornament-color: #facc15;
+    --divider-bg: #0c1f47;
+}
+body[data-theme="royal"] .container {
+    background: linear-gradient(160deg, rgba(11, 28, 66, 0.96) 0%, rgba(20, 48, 105, 0.94) 50%, rgba(8, 20, 48, 0.98) 100%);
+    border-radius: 4px;
+    border: 3px solid var(--border-gold);
+    outline: 1.5px solid rgba(250, 204, 21, 0.50);
+    outline-offset: -10px;
+    box-shadow: 0 22px 55px rgba(0, 0, 0, 0.65);
+    color: #f1f5f9;
+}
+/* Full-Bleed Photo with Text Overlaid Directly on Bottom Half */
+body[data-theme="royal"] .header {
+    position: relative;
+    min-height: 590px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    overflow: hidden;
+}
+body[data-theme="royal"] .header-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 1;
+}
+body[data-theme="royal"] .header::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, rgba(4, 13, 33, 0.12) 0%, rgba(7, 20, 48, 0.65) 48%, rgba(11, 28, 66, 0.99) 100%);
+    z-index: 2;
+    pointer-events: none;
+}
+body[data-theme="royal"] .header-title {
+    position: relative;
+    z-index: 3;
+    padding: 40px 24px 18px;
+}
+body[data-theme="royal"] .fancy-name {
+    color: #fde047;
+    text-shadow: 0 3px 12px rgba(0, 0, 0, 0.95), 0 0 20px rgba(250, 204, 21, 0.5);
+}
+body[data-theme="royal"] .title-with-icons {
+    border-radius: 4px;
+    background: linear-gradient(135deg, #0b1f4d 0%, #2554b0 100%);
+    border: 1.5px solid var(--border-gold);
+    color: #fef08a;
+}
+body[data-theme="royal"] .host-intro,
+body[data-theme="royal"] .info-box,
+body[data-theme="royal"] .countdown-box,
+body[data-theme="royal"] .gift-section {
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1.5px solid rgba(234, 179, 8, 0.6);
+}
+body[data-theme="royal"] .name-line,
+body[data-theme="royal"] .quote,
+body[data-theme="royal"] .invitation-highlight,
+body[data-theme="royal"] .countdown-title { color: #fde047; }
+/* Octagon-Beveled Palace Countdown Tiles */
+body[data-theme="royal"] .cd-item {
+    clip-path: polygon(12px 0, calc(100% - 12px) 0, 100% 12px, 100% calc(100% - 12px), calc(100% - 12px) 100%, 12px 100%, 0 calc(100% - 12px), 0 12px);
+    background: linear-gradient(135deg, #facc15, #b45309);
+    color: #040d21;
+}
+body[data-theme="royal"] .map-link {
+    border-radius: 4px;
+    background: linear-gradient(135deg, #facc15, #b45309);
+    color: #040d21;
+}
+
+
+/* =========================================================================
+   3. ROSE PETAL DELUXE (Top Banner First + Cathedral Arch + Circle CD)
+   ========================================================================= */
+body[data-theme="deluxe"] {
+    background-image: linear-gradient(135deg, #ffc2d4 0%, #ffd1b3 50%, #f9a8d4 100%);
+    --border-gold: #db2777;
+    --ornament-color: #be185d;
+    --divider-bg: #fff0f5;
+}
+body[data-theme="deluxe"] .container {
+    background: linear-gradient(160deg, rgba(255, 244, 248, 0.95) 0%, rgba(255, 224, 236, 0.93) 50%, rgba(255, 235, 224, 0.95) 100%);
+    border-radius: 34px;
+    border: 2.5px solid var(--border-gold);
+    box-shadow: 0 20px 50px rgba(190, 24, 93, 0.22);
+    color: #4a152c;
+}
+/* Reordered Header: Banner on VERY TOP -> Cathedral Arch Photo -> Names Overlapping Bottom of Arch */
+body[data-theme="deluxe"] .header {
+    display: flex;
+    flex-direction: column;
+    padding: 20px 20px 6px;
+}
+body[data-theme="deluxe"] .header-title {
+    display: contents;
+}
+body[data-theme="deluxe"] .title-with-icons {
+    order: 1;
+    margin: 4px 10px 14px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #fbcfe8 0%, #fed7aa 100%);
+    border: 1.5px solid var(--border-gold);
+    color: #831843;
+}
+body[data-theme="deluxe"] .header-img {
+    order: 2;
+    width: 82%;
+    height: 410px;
+    object-fit: cover;
+    margin: 0 auto;
+    border-radius: 230px 230px 24px 24px;
+    border: 3px solid var(--border-gold);
+    padding: 6px;
+    background: #fff;
+}
+body[data-theme="deluxe"] #groomFancyName {
+    order: 3;
+    margin-top: -28px;
+    position: relative;
+    z-index: 3;
+}
+body[data-theme="deluxe"] .heart-icon {
+    order: 4;
+    width: 68px;
+    height: 68px;
+    margin: 2px auto;
+}
+body[data-theme="deluxe"] #brideFancyName {
+    order: 5;
+}
+body[data-theme="deluxe"] .header-title > p {
+    order: 6;
+    margin: 8px 0 6px;
+}
+body[data-theme="deluxe"] .fancy-name {
+    color: #be185d;
+    text-shadow: -2px -2px 0 #fff, 2px -2px 0 #fff, -2px 2px 0 #fff, 2px 2px 0 #fff;
+}
+body[data-theme="deluxe"] .host-intro,
+body[data-theme="deluxe"] .info-box,
+body[data-theme="deluxe"] .countdown-box,
+body[data-theme="deluxe"] .gift-section {
+    border-radius: 24px;
+    background: rgba(255, 255, 255, 0.90);
+    border: 1.5px solid rgba(219, 39, 119, 0.45);
+}
+body[data-theme="deluxe"] .name-line,
+body[data-theme="deluxe"] .quote,
+body[data-theme="deluxe"] .invitation-highlight,
+body[data-theme="deluxe"] .countdown-title { color: #be185d; }
+body[data-theme="deluxe"] .cd-item {
+    width: 96px;
+    height: 96px;
+    margin: 0 auto;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #f43f5e, #be185d);
+    color: #ffffff;
+}
+body[data-theme="deluxe"] .map-link {
+    border-radius: 999px;
+    background: linear-gradient(135deg, #f43f5e, #be185d);
+    color: #ffffff;
+}
+
+
+/* =========================================================================
+   4. NOIR GOLD LUXURY (2-Column Split-Screen Header + 3-Pillar Info Grid)
+   ========================================================================= */
+body[data-theme="luxury"] {
+    background-image: linear-gradient(135deg, #000000 0%, #423116 50%, #09090b 100%);
+    --border-gold: #f59e0b;
+    --ornament-color: #fbbf24;
+    --divider-bg: #141210;
+}
+body[data-theme="luxury"] .container {
+    background: linear-gradient(160deg, rgba(22, 19, 16, 0.96) 0%, rgba(36, 28, 18, 0.94) 50%, rgba(10, 9, 8, 0.98) 100%);
+    border-radius: 14px;
+    border: 2.5px solid var(--border-gold);
+    box-shadow: 0 22px 60px rgba(0, 0, 0, 0.85);
+    color: #f4f4f5;
+}
+/* Asymmetric 2-Column Split Header (Left Portrait | Right Typographic Panel) */
+body[data-theme="luxury"] .header {
+    display: grid;
+    grid-template-columns: 268px 1fr;
+    align-items: center;
+    gap: 14px;
+    padding: 32px 20px 18px;
+    border-bottom: 1px solid rgba(245, 158, 11, 0.35);
+}
+body[data-theme="luxury"] .header-img {
+    width: 100%;
+    height: 390px;
+    object-fit: cover;
+    margin: 0;
+    border-radius: 134px 134px 10px 10px;
+    border: 2.5px solid var(--border-gold);
+    padding: 5px;
+    background: #18181b;
+    box-shadow: 0 0 28px rgba(245, 158, 11, 0.30);
+}
+body[data-theme="luxury"] .header-title {
+    padding: 8px 4px;
+}
+body[data-theme="luxury"] .fancy-name {
+    font-size: 38px;
+    color: #fde047;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9), 0 0 20px rgba(245, 158, 11, 0.45);
+}
+body[data-theme="luxury"] .heart-icon {
+    width: 54px;
+    height: 54px;
+    margin: 4px auto;
+}
+body[data-theme="luxury"] .title-with-icons {
+    border-radius: 0;
+    padding: 6px 6px;
+    gap: 4px;
+    background: linear-gradient(90deg, transparent, rgba(245, 158, 11, 0.22), transparent);
+    border-top: 1.5px solid var(--border-gold);
+    border-bottom: 1.5px solid var(--border-gold);
+    color: #fde047;
+}
+body[data-theme="luxury"] .invite-title { font-size: 16.5px; }
+body[data-theme="luxury"] .bird-icon { width: 32px; height: 32px; }
+body[data-theme="luxury"] .host-intro,
+body[data-theme="luxury"] .info-box,
+body[data-theme="luxury"] .countdown-box,
+body[data-theme="luxury"] .gift-section {
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(245, 158, 11, 0.55);
+}
+/* 3-Pillar Grid for Event Info */
+body[data-theme="luxury"] .info-box {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    text-align: center;
+}
+body[data-theme="luxury"] .info-box p {
+    margin: 0;
+    padding: 10px 6px;
+    border-right: 1px solid rgba(245, 158, 11, 0.30);
+    font-size: 14px;
+}
+body[data-theme="luxury"] .info-box p:last-child { border-right: none; }
+body[data-theme="luxury"] .name-line,
+body[data-theme="luxury"] .quote,
+body[data-theme="luxury"] .invitation-highlight,
+body[data-theme="luxury"] .countdown-title { color: #fde047; }
+body[data-theme="luxury"] .cd-item {
+    border-radius: 8px;
+    background: linear-gradient(135deg, #fbbf24, #b45309);
+    color: #09090b;
+}
+body[data-theme="luxury"] .map-link {
+    border-radius: 8px;
+    background: linear-gradient(135deg, #fbbf24, #b45309);
+    color: #09090b;
+}
+
+
+/* =========================================================================
+   5. EMERALD PALACE (Mughal Dome Card + Overlapping Crest + Top Countdown)
+   ========================================================================= */
+body[data-theme="emerald"] {
+    background-image: linear-gradient(135deg, #022c22 0%, #047857 50%, #0d9488 100%);
+    --border-gold: #fcd34d;
+    --ornament-color: #fde68a;
+    --divider-bg: #054839;
+}
+body[data-theme="emerald"] .container {
+    background: linear-gradient(160deg, rgba(6, 78, 59, 0.95) 0%, rgba(13, 102, 88, 0.93) 50%, rgba(3, 44, 38, 0.97) 100%);
+    border-radius: 300px 300px 20px 20px;
+    border: 2.5px solid var(--border-gold);
+    color: #ecfdf5;
+}
+body[data-theme="emerald"] .header-img {
+    height: 450px;
+    object-fit: cover;
+}
+/* Floating Overlapping Name Crest */
+body[data-theme="emerald"] .header-title {
+    width: 88%;
+    margin: -75px auto 8px;
+    position: relative;
+    z-index: 4;
+    background: linear-gradient(160deg, rgba(6, 78, 59, 0.96), rgba(3, 44, 38, 0.98));
+    border: 2px solid var(--border-gold);
+    border-radius: 26px;
+    padding: 20px 16px;
+    box-shadow: 0 14px 35px rgba(0, 0, 0, 0.45);
+}
+body[data-theme="emerald"] .fancy-name {
+    color: #fde047;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7);
+}
+body[data-theme="emerald"] .title-with-icons {
+    border-radius: 999px;
+    background: linear-gradient(135deg, #044e3b 0%, #10b981 100%);
+    border: 1.5px solid var(--border-gold);
+    color: #fef08a;
+}
+/* Reordered Content: Countdown Appears FIRST Above Host Intro */
+body[data-theme="emerald"] .content {
+    display: flex;
+    flex-direction: column;
+}
+body[data-theme="emerald"] .countdown-box {
+    order: -1;
+    margin-top: 0;
+    margin-bottom: 18px;
+}
+body[data-theme="emerald"] .host-intro,
+body[data-theme="emerald"] .info-box,
+body[data-theme="emerald"] .countdown-box,
+body[data-theme="emerald"] .gift-section {
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.09);
+    border: 1px solid rgba(252, 211, 77, 0.55);
+}
+body[data-theme="emerald"] .name-line,
+body[data-theme="emerald"] .quote,
+body[data-theme="emerald"] .invitation-highlight,
+body[data-theme="emerald"] .countdown-title { color: #fde047; }
+body[data-theme="emerald"] .cd-item {
+    border-radius: 12px;
+    background: linear-gradient(135deg, #f59e0b, #b45309);
+    color: #ffffff;
+}
+body[data-theme="emerald"] .map-link {
+    border-radius: 999px;
+    background: linear-gradient(135deg, #f59e0b, #b45309);
+    color: #ffffff;
+}
+
+
+/* =========================================================================
+   6. MYANMAR ROYAL RUBY (ရွှေပေလွှာဟန် - Names on Top + Octagon Photo Below)
+   ========================================================================= */
+body[data-theme="ruby"] {
+    background-image: linear-gradient(135deg, #450a0a 0%, #991b1b 50%, #dc2626 100%);
+    --border-gold: #d97706;
+    --ornament-color: #fbbf24;
+    --divider-bg: #fffdf7;
+}
+body[data-theme="ruby"] .container {
+    background: linear-gradient(180deg, #7f1d1d 0%, #991b1b 24%, #fffdf7 34%, #fef3c7 100%);
+    border-radius: 14px;
+    border: 3px double #f59e0b;
+    color: #450a0a;
+}
+/* Reordered Header: Royal Title & Names on TOP -> Octagon Framed Photo BELOW */
+body[data-theme="ruby"] .header {
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 12px;
+}
+body[data-theme="ruby"] .header-title {
+    order: 1;
+    padding: 32px 20px 16px;
+}
+body[data-theme="ruby"] .header-title > p { color: #fef3c7; }
+body[data-theme="ruby"] .fancy-name {
+    color: #fde047;
+    text-shadow: 0 2px 8px rgba(69, 10, 10, 0.9);
+}
+body[data-theme="ruby"] .title-with-icons {
+    border-radius: 8px;
+    background: linear-gradient(135deg, #991b1b 0%, #e11d48 100%);
+    border: 2px solid #fbbf24;
+    color: #fef08a;
+}
+body[data-theme="ruby"] .header-img {
+    order: 2;
+    width: 340px;
+    height: 380px;
+    object-fit: cover;
+    margin: 6px auto 10px;
+    clip-path: polygon(14% 0%, 86% 0%, 100% 14%, 100% 86%, 86% 100%, 14% 100%, 0% 86%, 0% 14%);
+}
+/* Traditional Myanmar Scroll Left & Right Double Borders */
+body[data-theme="ruby"] .host-intro {
+    border-radius: 0;
+    background: transparent;
+    border: none;
+    border-left: 4px double #b91c1c;
+    border-right: 4px double #b91c1c;
+    padding: 12px 22px;
+}
+body[data-theme="ruby"] .info-box,
+body[data-theme="ruby"] .countdown-box,
+body[data-theme="ruby"] .gift-section {
+    border-radius: 12px;
+    background: #ffffff;
+    border: 1.5px solid rgba(217, 119, 6, 0.65);
+}
+body[data-theme="ruby"] .name-line,
+body[data-theme="ruby"] .quote,
+body[data-theme="ruby"] .invitation-highlight,
+body[data-theme="ruby"] .countdown-title { color: #991b1b; }
+body[data-theme="ruby"] .cd-item {
+    border-radius: 8px;
+    background: linear-gradient(135deg, #b91c1c, #7f1d1d);
+    color: #fef08a;
+    border: 1.5px solid #f59e0b;
+}
+body[data-theme="ruby"] .map-link {
+    border-radius: 8px;
+    background: linear-gradient(135deg, #b91c1c, #7f1d1d);
+    color: #fef08a;
+    border: 1.5px solid #f59e0b;
+}
+
+
+/* =========================================================================
+   7. EDITORIAL IVORY (UNCHANGED - Kept Exact As Requested)
+   ========================================================================= */
+body[data-theme="ivory"] {
+    background-image: linear-gradient(135deg, #f5f5f4 0%, #e7e5e4 50%, #d6d3d1 100%);
+    --border-gold: #78716c;
+    --ornament-color: #78716c;
+    --divider-bg: #ffffff;
+}
+body[data-theme="ivory"] .container {
+    background: linear-gradient(180deg, #ffffff 0%, #fafaf9 50%, #f5f5f4 100%);
+    border-radius: 0;
+    border: 1.5px solid #a8a29e;
+    box-shadow: 0 14px 35px rgba(0, 0, 0, 0.10);
+    color: #292524;
+}
+body[data-theme="ivory"] .header-img {
+    width: 280px;
+    height: 350px;
+    object-fit: cover;
+    margin: 36px auto 0;
+    border-radius: 50%;
+    border: 1.5px solid #78716c;
+    padding: 8px;
+}
+body[data-theme="ivory"] .fancy-name { color: #292524; text-shadow: none; }
+body[data-theme="ivory"] .title-with-icons {
+    border-radius: 0;
+    background: linear-gradient(90deg, #f5f5f4, #e7e5e4);
+    border-top: 1.5px solid #78716c;
+    border-bottom: 1.5px solid #78716c;
+    color: #1c1917;
+}
+body[data-theme="ivory"] .host-intro,
+body[data-theme="ivory"] .info-box,
+body[data-theme="ivory"] .countdown-box,
+body[data-theme="ivory"] .gift-section {
+    border-radius: 0;
+    background: #fafaf9;
+    border: 1px solid #d6d3d1;
+}
+body[data-theme="ivory"] .name-line,
+body[data-theme="ivory"] .quote,
+body[data-theme="ivory"] .invitation-highlight,
+body[data-theme="ivory"] .countdown-title { color: #57534e; }
+body[data-theme="ivory"] .cd-item {
+    border-radius: 0;
+    background: #ffffff;
+    color: #1c1917;
+    border: 1.5px solid #78716c;
+}
+body[data-theme="ivory"] .map-link {
+    border-radius: 0;
+    background: #292524;
+    color: #ffffff;
+}
+body[data-theme="ivory"] .header-title {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+body[data-theme="ivory"] .header-title h1.fancy-name {
+    font-size: 40px;
+    margin: 0;
+}
+body[data-theme="ivory"] .header-title .heart-icon {
+    width: 48px;
+    height: 48px;
+    margin: 0 4px;
+}
+body[data-theme="ivory"] .header-title > p,
+body[data-theme="ivory"] .header-title .title-with-icons {
+    width: 100%;
+}
+
+
+/* =========================================================================
+   8. LAVENDER TWILIGHT (Tilted Polaroid Photo + 3-Bubble Event Grid)
+   ========================================================================= */
+body[data-theme="lavender"] {
+    background-image: linear-gradient(135deg, #e9d5ff 0%, #c4b5fd 50%, #f0abfc 100%);
+    --border-gold: #7c3aed;
+    --ornament-color: #6d28d9;
+    --divider-bg: #f7f3ff;
+}
+body[data-theme="lavender"] .container {
+    background: linear-gradient(160deg, #ffffff 0%, #ede9fe 50%, #fae8ff 100%);
+    border-radius: 32px;
+    border: 2.5px solid var(--border-gold);
+    box-shadow: 0 20px 50px rgba(109, 40, 217, 0.22);
+    color: #2e1065;
+}
+/* Tilted Polaroid Scrapbook Frame */
+body[data-theme="lavender"] .header-img {
+    width: 76%;
+    height: 370px;
+    object-fit: cover;
+    margin: 34px auto 12px;
+    padding: 14px 14px 44px;
+    background: #ffffff;
+    border-radius: 6px;
+    border: 1px solid #ddd6fe;
+    transform: rotate(-2.5deg);
+    box-shadow: 0 16px 35px rgba(109, 40, 217, 0.25);
+}
+body[data-theme="lavender"] .header-title {
+    transform: rotate(1deg);
+}
+body[data-theme="lavender"] .fancy-name {
+    color: #6d28d9;
+    text-shadow: -2px -2px 0 #fff, 2px -2px 0 #fff, -2px 2px 0 #fff, 2px 2px 0 #fff;
+}
+body[data-theme="lavender"] .title-with-icons {
+    border-radius: 999px;
+    background: linear-gradient(135deg, #ddd6fe 0%, #f5d0fe 100%);
+    border: 1.5px solid var(--border-gold);
+    color: #3b0764;
+}
+body[data-theme="lavender"] .host-intro,
+body[data-theme="lavender"] .countdown-box,
+body[data-theme="lavender"] .gift-section {
+    border-radius: 22px;
+    background: rgba(255, 255, 255, 0.88);
+    border: 1.5px solid rgba(124, 58, 237, 0.45);
+}
+/* 3-Column Bubble Cards for Event Info */
+body[data-theme="lavender"] .info-box {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    background: transparent;
+    border: none;
+    padding: 0;
+    text-align: center;
+}
+body[data-theme="lavender"] .info-box p {
+    margin: 0;
+    padding: 14px 8px;
+    background: rgba(255, 255, 255, 0.92);
+    border: 1.5px solid rgba(124, 58, 237, 0.45);
+    border-radius: 20px;
+    font-size: 14px;
+}
+body[data-theme="lavender"] .name-line,
+body[data-theme="lavender"] .quote,
+body[data-theme="lavender"] .invitation-highlight,
+body[data-theme="lavender"] .countdown-title { color: #6d28d9; }
+body[data-theme="lavender"] .cd-item {
+    width: 96px;
+    height: 96px;
+    margin: 0 auto;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #8b5cf6, #5b21b6);
+    color: #ffffff;
+}
+body[data-theme="lavender"] .map-link {
+    border-radius: 999px;
+    background: linear-gradient(135deg, #8b5cf6, #5b21b6);
+    color: #ffffff;
+}
+
+
+/* =========================================================================
+   9. SUNSET TERRACOTTA (Staggered Diagonal Names + Opposing Leaf Boxes)
+   ========================================================================= */
+body[data-theme="terracotta"] {
+    background-image: linear-gradient(135deg, #fed7aa 0%, #fdba74 50%, #fca5a5 100%);
+    --border-gold: #c2410c;
+    --ornament-color: #c2410c;
+    --divider-bg: #fff8f1;
+}
+body[data-theme="terracotta"] .container {
+    background: linear-gradient(160deg, #fffaf5 0%, #ffedd5 50%, #fee2e2 100%);
+    border-radius: 26px;
+    border: 2.5px solid var(--border-gold);
+    color: #431407;
+}
+body[data-theme="terracotta"] .header-img {
+    width: 84%;
+    height: 390px;
+    object-fit: cover;
+    margin: 28px auto 0;
+    border-radius: 240px 240px 0 0;
+    border: 3px solid var(--border-gold);
+    border-bottom: none;
+    padding: 6px 6px 0;
+    background: #fff;
+}
+/* Staggered Diagonal Groom & Bride Names */
+body[data-theme="terracotta"] #groomFancyName {
+    transform: translateX(-36px);
+}
+body[data-theme="terracotta"] #brideFancyName {
+    transform: translateX(36px);
+}
+body[data-theme="terracotta"] .fancy-name {
+    color: #c2410c;
+    text-shadow: -2px -2px 0 #fff, 2px -2px 0 #fff, -2px 2px 0 #fff, 2px 2px 0 #fff;
+}
+body[data-theme="terracotta"] .title-with-icons {
+    border-radius: 32px 4px 32px 4px;
+    background: linear-gradient(135deg, #fed7aa 0%, #fecaca 100%);
+    border: 1.5px solid var(--border-gold);
+    color: #7c2d12;
+}
+body[data-theme="terracotta"] .host-intro,
+body[data-theme="terracotta"] .countdown-box {
+    border-radius: 40px 4px 40px 4px;
+    background: rgba(255, 255, 255, 0.88);
+    border: 1.5px solid rgba(194, 65, 12, 0.45);
+}
+body[data-theme="terracotta"] .info-box,
+body[data-theme="terracotta"] .gift-section {
+    border-radius: 4px 40px 4px 40px;
+    background: rgba(255, 255, 255, 0.88);
+    border: 1.5px solid rgba(194, 65, 12, 0.45);
+}
+body[data-theme="terracotta"] .name-line,
+body[data-theme="terracotta"] .quote,
+body[data-theme="terracotta"] .invitation-highlight,
+body[data-theme="terracotta"] .countdown-title { color: #c2410c; }
+body[data-theme="terracotta"] .cd-item {
+    border-radius: 20px 4px 20px 4px;
+    background: linear-gradient(135deg, #ea580c, #9a3412);
+    color: #ffffff;
+}
+body[data-theme="terracotta"] .map-link {
+    border-radius: 32px 4px 32px 4px;
+    background: linear-gradient(135deg, #ea580c, #9a3412);
+    color: #ffffff;
+}
+
+
+/* =========================================================================
+   10. CELESTIAL STARLIGHT (Frameless Floating Dark-Glass Islands)
+   ========================================================================= */
+body[data-theme="celestial"] {
+    background-image: linear-gradient(135deg, #06283d 0%, #0f766e 50%, #312e81 100%);
+    --border-gold: #f472b6;
+    --ornament-color: #f9a8d4;
+    --divider-bg: #12294a;
+}
+/* Outer Container Becomes Transparent so Each Section Floats as an Island */
+body[data-theme="celestial"] .container {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    padding: 12px 14px 30px;
+    color: #f0f9ff;
+}
+body[data-theme="celestial"] .corner-ornament { display: none !important; }
+body[data-theme="celestial"] .header {
+    background: linear-gradient(160deg, rgba(10, 46, 68, 0.90), rgba(28, 35, 82, 0.92));
+    border: 1.5px solid var(--border-gold);
+    border-radius: 28px;
+    overflow: hidden;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+}
+body[data-theme="celestial"] .header-img {
+    -webkit-mask-image: linear-gradient(to bottom, black 68%, transparent 100%);
+    mask-image: linear-gradient(to bottom, black 68%, transparent 100%);
+}
+body[data-theme="celestial"] .fancy-name {
+    color: #fbcfe8;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85), 0 0 20px rgba(244, 114, 182, 0.55);
+}
+body[data-theme="celestial"] .title-with-icons {
+    border-radius: 999px;
+    background: linear-gradient(135deg, rgba(244, 114, 182, 0.35), rgba(45, 212, 191, 0.30));
+    border: 1.5px solid var(--border-gold);
+    color: #fce7f3;
+}
+body[data-theme="celestial"] .content { padding: 10px 0; }
+body[data-theme="celestial"] .host-intro,
+body[data-theme="celestial"] .info-box,
+body[data-theme="celestial"] .countdown-box,
+body[data-theme="celestial"] .swiper-container,
+body[data-theme="celestial"] .gift-section {
+    width: 100%;
+    border-radius: 24px;
+    background: linear-gradient(160deg, rgba(10, 46, 68, 0.90), rgba(28, 35, 82, 0.92));
+    border: 1.5px solid var(--border-gold);
+    box-shadow: 0 14px 35px rgba(0, 0, 0, 0.38);
+}
+body[data-theme="celestial"] .map-container {
+    width: 100%;
+    padding: 14px;
+    border-radius: 24px;
+    background: linear-gradient(160deg, rgba(10, 46, 68, 0.90), rgba(28, 35, 82, 0.92));
+    border: 1.5px solid var(--border-gold);
+}
+body[data-theme="celestial"] .name-line,
+body[data-theme="celestial"] .quote,
+body[data-theme="celestial"] .invitation-highlight,
+body[data-theme="celestial"] .countdown-title { color: #f9a8d4; }
+body[data-theme="celestial"] .cd-item {
+    border-radius: 12px;
+    background: linear-gradient(135deg, #ec4899, #9d174d);
+    color: #ffffff;
+}
+body[data-theme="celestial"] .map-link {
+    border-radius: 999px;
+    background: linear-gradient(135deg, #ec4899, #9d174d);
+    color: #ffffff;
+}
+
+
+/* =========================================================================
+   11. SAKURA BLOSSOM (Organic Petal Blob Photo + Top Banner + Ribbon Info)
+   ========================================================================= */
+body[data-theme="sakura"] {
+    background-image: linear-gradient(135deg, #ffccd5 0%, #fff0f3 50%, #ff8fa3 100%);
+    --border-gold: #e11d48;
+    --ornament-color: #e11d48;
+    --divider-bg: #fff5f7;
+}
+body[data-theme="sakura"] .container {
+    background: linear-gradient(165deg, #ffffff 0%, #ffe5ec 50%, #ffc2d1 100%);
+    border-radius: 28px;
+    border: 2.5px solid var(--border-gold);
+    color: #590d22;
+}
+/* Organic Sakura Petal Blob Portrait */
+body[data-theme="sakura"] .header-img {
+    width: 340px;
+    height: 340px;
+    object-fit: cover;
+    margin: 30px auto 0;
+    border-radius: 44% 56% 60% 40% / 46% 40% 60% 54%;
+    border: 4px solid #ffffff;
+    box-shadow: 0 14px 32px rgba(225, 29, 72, 0.25);
+}
+body[data-theme="sakura"] .header-title {
+    display: flex;
+    flex-direction: column;
+}
+/* Banner Moves Above Couple Names */
+body[data-theme="sakura"] .header-title .title-with-icons {
+    order: -1;
+    margin-top: 0;
+    margin-bottom: 14px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #ffb3c1 0%, #ffe5ec 100%);
+    border: 1.5px solid var(--border-gold);
+    color: #800f2f;
+}
+body[data-theme="sakura"] .fancy-name {
+    color: #c9184a;
+    text-shadow: -2px -2px 0 #fff, 2px -2px 0 #fff, -2px 2px 0 #fff, 2px 2px 0 #fff;
+}
+body[data-theme="sakura"] .host-intro,
+body[data-theme="sakura"] .countdown-box,
+body[data-theme="sakura"] .gift-section {
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.90);
+    border: 1.5px solid rgba(225, 29, 72, 0.40);
+}
+/* Horizontal Ribbon Strips for Event Info */
+body[data-theme="sakura"] .info-box {
+    background: transparent;
+    border: none;
+    padding: 0;
+}
+body[data-theme="sakura"] .info-box p {
+    background: rgba(255, 255, 255, 0.94);
+    border-left: 6px solid #e11d48;
+    border-radius: 6px 18px 18px 6px;
+    padding: 12px 16px;
+    margin: 10px 0;
+    box-shadow: 0 4px 12px rgba(225, 29, 72, 0.10);
+}
+body[data-theme="sakura"] .name-line,
+body[data-theme="sakura"] .quote,
+body[data-theme="sakura"] .invitation-highlight,
+body[data-theme="sakura"] .countdown-title { color: #c9184a; }
+body[data-theme="sakura"] .cd-item {
+    border-radius: 14px;
+    background: linear-gradient(135deg, #e11d48, #9f1239);
+    color: #ffffff;
+}
+body[data-theme="sakura"] .map-link {
+    border-radius: 999px;
+    background: linear-gradient(135deg, #e11d48, #9f1239);
+    color: #ffffff;
+}
+
+
+/* =========================================================================
+   12. GOLDEN LOTUS (Hexagon Shrine Portrait + Dome-Top Countdown Badges)
+   ========================================================================= */
+body[data-theme="golden-lotus"] {
+    background-image: linear-gradient(135deg, #fef08a 0%, #f59e0b 50%, #d97706 100%);
+    --border-gold: #b45309;
+    --ornament-color: #b45309;
+    --divider-bg: #fffbeb;
+}
+body[data-theme="golden-lotus"] .container {
+    background: linear-gradient(165deg, #fffbeb 0%, #fef3c7 50%, #fde68a 100%);
+    border-radius: 18px;
+    border: 3px double #b45309;
+    color: #451a03;
+}
+/* Hexagon Shrine Portrait Frame */
+body[data-theme="golden-lotus"] .header-img {
+    width: 340px;
+    height: 380px;
+    object-fit: cover;
+    margin: 32px auto 0;
+    clip-path: polygon(50% 0%, 95% 22%, 95% 78%, 50% 100%, 5% 78%, 5% 22%);
+}
+body[data-theme="golden-lotus"] .fancy-name {
+    color: #b45309;
+    text-shadow: -2px -2px 0 #fff, 2px -2px 0 #fff, -2px 2px 0 #fff, 2px 2px 0 #fff;
+}
+body[data-theme="golden-lotus"] .title-with-icons {
+    border-radius: 4px;
+    background: linear-gradient(135deg, #fde68a 0%, #fbbf24 100%);
+    border-top: 3px double #b45309;
+    border-bottom: 3px double #b45309;
+    border-left: none;
+    border-right: none;
+    color: #451a03;
+}
+body[data-theme="golden-lotus"] .host-intro,
+body[data-theme="golden-lotus"] .info-box,
+body[data-theme="golden-lotus"] .countdown-box,
+body[data-theme="golden-lotus"] .gift-section {
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.90);
+    border: 1.5px solid rgba(180, 83, 9, 0.50);
+}
+body[data-theme="golden-lotus"] .name-line,
+body[data-theme="golden-lotus"] .quote,
+body[data-theme="golden-lotus"] .invitation-highlight,
+body[data-theme="golden-lotus"] .countdown-title { color: #b45309; }
+/* Temple Arch Countdown Badges */
+body[data-theme="golden-lotus"] .cd-item {
+    border-radius: 50% 50% 10px 10px;
+    padding-top: 16px;
+    background: linear-gradient(135deg, #d97706, #92400e);
+    color: #ffffff;
+}
+body[data-theme="golden-lotus"] .map-link {
+    border-radius: 999px;
+    background: linear-gradient(135deg, #d97706, #92400e);
+    color: #ffffff;
+}
+
+
+/* =========================================================================
+   13. SANTORINI OCEAN (Mediterranean Dome Window + Cobalt Top-Border Cards)
+   ========================================================================= */
+body[data-theme="ocean-breeze"] {
+    background-image: linear-gradient(135deg, #bae6fd 0%, #38bdf8 50%, #0284c7 100%);
+    --border-gold: #0284c7;
+    --ornament-color: #0369a1;
+    --divider-bg: #f0f9ff;
+}
+body[data-theme="ocean-breeze"] .container {
+    background: linear-gradient(165deg, #ffffff 0%, #e0f2fe 50%, #bae6fd 100%);
+    border-radius: 26px;
+    border: 2.5px solid var(--border-gold);
+    color: #0c4a6e;
+}
+/* Santorini Dome Window Photo */
+body[data-theme="ocean-breeze"] .header-img {
+    width: 86%;
+    height: 390px;
+    object-fit: cover;
+    margin: 26px auto 0;
+    border-radius: 250px 250px 0 0;
+    border: 4px solid #ffffff;
+    border-bottom: 8px solid #0284c7;
+    box-shadow: 0 12px 30px rgba(2, 132, 199, 0.22);
+}
+body[data-theme="ocean-breeze"] .header-title {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+body[data-theme="ocean-breeze"] .header-title .title-with-icons {
+    order: -1;
+    width: 100%;
+    margin-bottom: 12px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #bae6fd 0%, #7dd3fc 100%);
+    border: 1.5px solid var(--border-gold);
+    color: #0c4a6e;
+}
+body[data-theme="ocean-breeze"] .header-title h1.fancy-name {
+    font-size: 40px;
+    margin: 0;
+    color: #0369a1;
+    text-shadow: -2px -2px 0 #fff, 2px -2px 0 #fff, -2px 2px 0 #fff, 2px 2px 0 #fff;
+}
+body[data-theme="ocean-breeze"] .header-title .heart-icon {
+    width: 48px;
+    height: 48px;
+    margin: 0 4px;
+}
+body[data-theme="ocean-breeze"] .header-title > p { width: 100%; }
+body[data-theme="ocean-breeze"] .host-intro,
+body[data-theme="ocean-breeze"] .info-box,
+body[data-theme="ocean-breeze"] .countdown-box,
+body[data-theme="ocean-breeze"] .gift-section {
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.94);
+    border: none;
+    border-top: 5px solid #0284c7;
+    box-shadow: 0 10px 25px rgba(2, 132, 199, 0.12);
+}
+body[data-theme="ocean-breeze"] .name-line,
+body[data-theme="ocean-breeze"] .quote,
+body[data-theme="ocean-breeze"] .invitation-highlight,
+body[data-theme="ocean-breeze"] .countdown-title { color: #0284c7; }
+body[data-theme="ocean-breeze"] .cd-item {
+    border-radius: 12px;
+    background: linear-gradient(135deg, #0284c7, #075985);
+    color: #ffffff;
+}
+body[data-theme="ocean-breeze"] .map-link {
+    border-radius: 999px;
+    background: linear-gradient(135deg, #0284c7, #075985);
+    color: #ffffff;
+}
+
+
+/* =========================================================================
+   14. BURGUNDY VELVET (Cinema Stage Frame + Full-Bleed Velvet Ribbon)
+   ========================================================================= */
+body[data-theme="burgundy-velvet"] {
+    background-image: linear-gradient(135deg, #2b0916 0%, #6b1433 50%, #881337 100%);
+    --border-gold: #fda4af;
+    --ornament-color: #fecdd3;
+    --divider-bg: #4a0e24;
+}
+body[data-theme="burgundy-velvet"] .container {
+    background: linear-gradient(160deg, #4c0e25 0%, #691432 50%, #2d0816 100%);
+    border-radius: 16px;
+    border: 2.5px double var(--border-gold);
+    color: #fff1f2;
+}
+body[data-theme="burgundy-velvet"] .header {
+    background: radial-gradient(circle at 50% 30%, rgba(253, 164, 175, 0.22), transparent 68%);
+}
+/* Wide Cinema Stage Photo Frame */
+body[data-theme="burgundy-velvet"] .header-img {
+    width: 88%;
+    height: 320px;
+    object-fit: cover;
+    margin: 28px auto 0;
+    border-radius: 14px;
+    border: 2px solid #fda4af;
+    box-shadow: 0 0 0 6px #4c0e25, 0 0 0 8px rgba(253, 164, 175, 0.55);
+}
+body[data-theme="burgundy-velvet"] .fancy-name {
+    color: #fecdd3;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85), 0 0 18px rgba(253, 164, 175, 0.5);
+}
+/* Edge-to-Edge Theatre Velvet Ribbon Banner */
+body[data-theme="burgundy-velvet"] .title-with-icons {
+    border-radius: 0;
+    margin-left: -20px;
+    margin-right: -20px;
+    padding: 12px 28px;
+    background: linear-gradient(135deg, #881337 0%, #be123c 100%);
+    border-left: none;
+    border-right: none;
+    border-top: 2px solid var(--border-gold);
+    border-bottom: 2px solid var(--border-gold);
+    color: #ffe4e6;
+}
+body[data-theme="burgundy-velvet"] .host-intro,
+body[data-theme="burgundy-velvet"] .info-box,
+body[data-theme="burgundy-velvet"] .countdown-box,
+body[data-theme="burgundy-velvet"] .gift-section {
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.09);
+    border: 1px solid rgba(253, 164, 175, 0.50);
+}
+body[data-theme="burgundy-velvet"] .name-line,
+body[data-theme="burgundy-velvet"] .quote,
+body[data-theme="burgundy-velvet"] .invitation-highlight,
+body[data-theme="burgundy-velvet"] .countdown-title { color: #fda4af; }
+body[data-theme="burgundy-velvet"] .cd-item {
+    border-radius: 999px;
+    padding: 12px 6px;
+    background: linear-gradient(135deg, #fda4af, #e11d48);
+    color: #2b0916;
+}
+body[data-theme="burgundy-velvet"] .map-link {
+    border-radius: 999px;
+    background: linear-gradient(135deg, #fda4af, #e11d48);
+    color: #2b0916;
+}
+
+
+/* =========================================================================
+   15. TIFFANY MINT PEARL (Square Locket + Silk Ribbon + VIP Ticket Stub)
+   ========================================================================= */
+body[data-theme="mint-pearl"] {
+    background-image: linear-gradient(135deg, #99f6e4 0%, #2dd4bf 50%, #ccfbf1 100%);
+    --border-gold: #0d9488;
+    --ornament-color: #0f766e;
+    --divider-bg: #f0fdfa;
+}
+body[data-theme="mint-pearl"] .container {
+    background: linear-gradient(165deg, #ffffff 0%, #f0fdfa 50%, #ccfbf1 100%);
+    border-radius: 20px;
+    border: 3px solid var(--border-gold);
+    outline: 1.5px dashed #14b8a6;
+    outline-offset: -8px;
+    color: #134e4a;
+}
+/* Square Luxury Jewelry Locket Photo */
+body[data-theme="mint-pearl"] .header-img {
+    width: 310px;
+    height: 310px;
+    object-fit: cover;
+    margin: 34px auto 0;
+    border-radius: 26px;
+    border: 7px solid #ffffff;
+    box-shadow: 0 14px 32px rgba(13, 148, 136, 0.28);
+}
+/* Full-Width White Silk Ribbon Band Behind Couple Names */
+body[data-theme="mint-pearl"] .header-title {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: rgba(255, 255, 255, 0.80);
+    border-top: 2px solid #0d9488;
+    border-bottom: 2px solid #0d9488;
+    margin-top: 18px;
+    padding: 18px 20px;
+}
+body[data-theme="mint-pearl"] .header-title h1.fancy-name {
+    font-size: 40px;
+    margin: 0;
+    color: #0f766e;
+    text-shadow: -2px -2px 0 #fff, 2px -2px 0 #fff, -2px 2px 0 #fff, 2px 2px 0 #fff;
+}
+body[data-theme="mint-pearl"] .header-title .heart-icon {
+    width: 48px;
+    height: 48px;
+    margin: 0 4px;
+}
+body[data-theme="mint-pearl"] .header-title > p,
+body[data-theme="mint-pearl"] .header-title .title-with-icons {
+    width: 100%;
+}
+body[data-theme="mint-pearl"] .title-with-icons {
+    border-radius: 999px;
+    background: linear-gradient(135deg, #99f6e4 0%, #5eead4 100%);
+    border: 1.5px solid var(--border-gold);
+    color: #115e59;
+}
+body[data-theme="mint-pearl"] .host-intro,
+body[data-theme="mint-pearl"] .countdown-box,
+body[data-theme="mint-pearl"] .gift-section {
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.92);
+    border: 1.5px solid rgba(13, 148, 136, 0.45);
+}
+/* VIP Wedding Ticket Stub Info Box with Side Punch Notches */
+body[data-theme="mint-pearl"] .info-box {
+    position: relative;
+    border: 2px dashed #0d9488;
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 20px 26px;
+}
+body[data-theme="mint-pearl"] .info-box::before,
+body[data-theme="mint-pearl"] .info-box::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    width: 22px;
+    height: 22px;
+    background: #ccfbf1;
+    border: 2px dashed #0d9488;
+    border-radius: 50%;
+    transform: translateY(-50%);
+}
+body[data-theme="mint-pearl"] .info-box::before { left: -13px; }
+body[data-theme="mint-pearl"] .info-box::after { right: -13px; }
+body[data-theme="mint-pearl"] .name-line,
+body[data-theme="mint-pearl"] .quote,
+body[data-theme="mint-pearl"] .invitation-highlight,
+body[data-theme="mint-pearl"] .countdown-title { color: #0f766e; }
+body[data-theme="mint-pearl"] .cd-item {
+    border-radius: 12px;
+    background: linear-gradient(135deg, #0d9488, #115e59);
+    color: #ffffff;
+}
+body[data-theme="mint-pearl"] .map-link {
+    border-radius: 999px;
+    background: linear-gradient(135deg, #0d9488, #115e59);
+    color: #ffffff;
+}
+/* =========================================================
+   3D WEDDING ENVELOPE INTRO OVERLAY (စာအိတ်အဖွင့် ဒီဇိုင်း)
+   ========================================================= */
+body.envelope-locked {
+    overflow: hidden;
+}
+
+body.envelope-locked .container {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.container {
+    transition: opacity 0.65s ease;
+}
+
+.envelope-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 20000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: radial-gradient(circle at center, rgba(25, 20, 15, 0.72), rgba(10, 10, 14, 0.92));
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    cursor: pointer;
+    transition: opacity 0.65s ease, visibility 0.65s ease;
+}
+
+.envelope-overlay.fade-out {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.envelope-stage {
+    width: 100%;
+    max-width: 440px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    perspective: 1200px;
+}
+
+.wedding-envelope {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 2.85;
+    border-radius: 14px;
+    box-shadow:
+        0 25px 60px rgba(0, 0, 0, 0.65),
+        0 0 0 2px rgba(212, 175, 55, 0.85);
+    transition: transform 0.35s ease;
+}
+
+.envelope-overlay:hover .wedding-envelope:not(.open) {
+    transform: translateY(-4px) scale(1.015);
+}
+
+/* စာအိတ်အတွင်းနောက်ခံ */
+.env-back {
+    position: absolute;
+    inset: 0;
+    border-radius: 14px;
+    background: linear-gradient(145deg, #d8c39e, #b89b6a);
+    z-index: 1;
+}
+
+/* စာအိတ်အတွင်းမှ ထွက်လာမည့် ဖိတ်စာကတ် */
+.env-letter {
+    position: absolute;
+    left: 5%;
+    right: 5%;
+    bottom: 6%;
+    height: 88%;
+    background: linear-gradient(165deg, #fffdf8 0%, #f9f1df 100%);
+    border-radius: 10px;
+    padding: 8px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+    z-index: 2;
+    transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.35s;
+}
+
+.env-letter-border {
+    width: 100%;
+    height: 100%;
+    border: 1.5px solid #c99a3e;
+    border-radius: 6px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 12px;
+    text-align: center;
+    color: #2c2216;
+}
+
+.env-sub-label {
+    margin: 0 0 6px;
+    font-size: clamp(13px, 3.6vw, 16px);
+    font-weight: 700;
+    color: #8c6218;
+    letter-spacing: 0.4px;
+}
+
+.env-couple-name {
+    margin: 2px 0;
+    font-family: 'Win', 'Pyidaungsu', 'Myanmar Text', sans-serif;
+    font-size: clamp(26px, 7.5vw, 38px);
+    font-weight: 500;
+    line-height: 1.2;
+    color: #b47b16;
+}
+
+.env-heart {
+    font-size: 16px;
+    color: #e11d48;
+    margin: 2px 0;
+}
+
+.env-invite-note {
+    margin: 8px 0 0;
+    font-size: clamp(11px, 3vw, 13px);
+    font-weight: 700;
+    color: #4b5563;
+}
+
+/* စာအိတ်ရှေ့ဘက် ခေါက်ချိုးအိတ်ကပ်များ */
+.env-pocket-left,
+.env-pocket-right,
+.env-pocket-bottom {
+    position: absolute;
+    inset: 0;
+    border-radius: 14px;
+    pointer-events: none;
+    z-index: 3;
+}
+
+.env-pocket-left {
+    background: linear-gradient(135deg, #f3e6cc 0%, #dfc9a1 100%);
+    clip-path: polygon(0 0, 52% 52%, 0 100%);
+}
+
+.env-pocket-right {
+    background: linear-gradient(225deg, #f3e6cc 0%, #dfc9a1 100%);
+    clip-path: polygon(100% 0, 48% 52%, 100% 100%);
+}
+
+.env-pocket-bottom {
+    background: linear-gradient(180deg, #ead8b5 0%, #d4ba8b 100%);
+    clip-path: polygon(0 100%, 50% 46%, 100% 100%);
+    filter: drop-shadow(0 -3px 6px rgba(0, 0, 0, 0.14));
+}
+
+/* စာအိတ်အပေါ်အဖုံး (Flap) */
+.env-flap {
+    position: absolute;
+    inset: 0;
+    border-radius: 14px 14px 0 0;
+    background: linear-gradient(180deg, #f8eed8 0%, #e2cba0 100%);
+    clip-path: polygon(0 0, 100% 0, 50% 56%);
+    transform-origin: top center;
+    transition: transform 0.65s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 4;
+    filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.22));
+}
+
+/* ရွှေချိပ်တံဆိပ် (Gold Wax Seal) */
+@keyframes sealPulse {
+    0%, 100% { transform: translate(-50%, -50%) scale(1); }
+    50% { transform: translate(-50%, -50%) scale(1.08); }
+}
+
+.env-wax-seal {
+    position: absolute;
+    top: 54%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 66px;
+    height: 66px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, #fde047, #d97706 70%, #92400e 100%);
+    border: 2.5px solid #fef3c7;
+    box-shadow:
+        0 8px 20px rgba(0, 0, 0, 0.42),
+        inset 0 2px 6px rgba(255, 255, 255, 0.65);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 5;
+    animation: sealPulse 2.2s ease-in-out infinite;
+    transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.seal-ring {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 1.5px dashed rgba(254, 243, 199, 0.9);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    color: #fffbeb;
+    text-shadow: 0 1px 3px rgba(120, 53, 15, 0.8);
+}
+
+/* စာအိတ်ပွင့်သွားချိန် Animation State */
+.wedding-envelope.open .env-wax-seal {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.5);
+    animation: none;
+}
+
+.wedding-envelope.open .env-flap {
+    transform: rotateX(180deg);
+    z-index: 1;
+}
+
+.wedding-envelope.open .env-letter {
+    transform: translateY(-48%);
+    z-index: 4;
+}
+
+/* အောက်ခြေ နှိပ်ရန် အသိပေးစာတန်း */
+.env-tap-hint {
+    margin-top: 22px;
+    padding: 10px 22px;
+    border-radius: 999px;
+    background: rgba(255, 251, 235, 0.14);
+    border: 1px solid rgba(253, 224, 71, 0.65);
+    color: #fef08a;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}

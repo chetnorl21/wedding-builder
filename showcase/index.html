@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>မင်္ဂလာဖိတ်စာ ဒီဇိုင်းနမူနာ (၁၆) မျိုး - Design Showcase</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Pyidaungsu', 'Myanmar Text', 'Noto Sans Myanmar', system-ui, sans-serif;
+        }
+        body {
+            margin: 0;
+            background: #f1f5f9;
+            color: #0f172a;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        .topbar {
+            background: linear-gradient(135deg, #1e293b, #0f172a);
+            color: #fff;
+            padding: 10px 14px;
+            text-align: center;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+        }
+        .topbar h1 { margin: 0; font-size: 12px; color: #fde68a; }
+        .topbar p { margin: 3px 0 0; font-size: 8px; color: #cbd5e1; }
+
+        .showcase-layout {
+            display: flex;
+            align-items: flex-start;
+            max-width: 1360px;
+            width: 100%;
+            margin: 0 auto;
+            gap: 16px;
+            padding: 12px 12px 0;
+        }
+
+        .selector-panel {
+            width: 370px;
+            flex-shrink: 0;
+            background: #fff;
+            border-radius: 14px;
+            border: 1px solid #cbd5e1;
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            max-height: calc(100vh - 110px);
+            position: sticky;
+            top: 12px;
+        }
+        .selector-title {
+            font-size: 13.5px;
+            font-weight: 700;
+            margin: 0 0 8px;
+            color: #1e293b;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .template-list {
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            padding-right: 4px;
+            flex: 1;
+        }
+        .tpl-card {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 12px;
+            border-radius: 10px;
+            border: 1.5px solid #e2e8f0;
+            background: #f8fafc;
+            cursor: pointer;
+            text-align: left;
+            transition: all 0.2s ease;
+        }
+        .tpl-card:hover { border-color: #f59e0b; background: #fffbeb; }
+        .tpl-card.active {
+            border-color: #d97706;
+            background: linear-gradient(135deg, #fffbeb, #fef3c7);
+            box-shadow: 0 4px 12px rgba(217, 119, 6, 0.16);
+        }
+        .tpl-num {
+            width: 30px;
+            height: 30px;
+            border-radius: 8px;
+            background: #1e293b;
+            color: #fde68a;
+            font-weight: 700;
+            font-size: 13.5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .tpl-card.active .tpl-num { background: #d97706; color: #fff; }
+        .tpl-info { flex: 1; min-width: 0; }
+        .tpl-name { font-size: 13px; font-weight: 700; color: #0f172a; margin: 0; }
+        .tpl-swatches { display: flex; gap: 4px; margin-top: 5px; }
+        .swatch { width: 13px; height: 13px; border-radius: 50%; border: 1px solid rgba(0,0,0,0.2); }
+
+        .preview-column {
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .preview-area {
+            display: flex;
+            flex-direction: column;
+            background: #e2e8f0;
+            border-radius: 14px;
+            overflow: hidden;
+            border: 1px solid #cbd5e1;
+        }
+        .preview-bar {
+            background: #fff;
+            padding: 10px 12px;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+        }
+        .current-badge {
+            font-size: 12.5px;
+            font-weight: 700;
+            color: #b45309;
+            background: #fef3c7;
+            padding: 5px 11px;
+            border-radius: 999px;
+            border: 1px solid #f59e0b;
+        }
+        .bar-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+        .btn {
+            padding: 6px 11px;
+            border: none;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            background: #e2e8f0;
+            color: #1e293b;
+        }
+        .btn.active { background: #1e293b; color: #fff; }
+
+        .stage {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 10px;
+            background: #cbd5e1;
+        }
+        #showcaseFrame {
+            border: none;
+            background: #fff;
+            height: 1200px;
+            width: 390px;
+            max-width: 100%;
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.18);
+            transition: width 0.25s ease;
+            display: block;
+        }
+        #showcaseFrame.mobile-view {
+            border-radius: 20px;
+            border: 5px solid #1e293b;
+        }
+        #showcaseFrame.desktop-view {
+            width: 100%;
+            border-radius: 10px;
+        }
+
+        .order-section {
+            width: 100%;
+            background: #fff;
+            border: 2px solid #f59e0b;
+            border-radius: 14px;
+            padding: 14px 16px;
+            box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
+            margin-bottom: 24px;
+        }
+        .order-inner {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+        .selected-summary {
+            font-size: 13.5px;
+            font-weight: 700;
+            color: #0f172a;
+            line-height: 1.45;
+        }
+        .selected-summary span { color: #d97706; }
+        .contact-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+        .btn-order {
+            padding: 9px 14px;
+            border-radius: 999px;
+            border: none;
+            font-size: 12.5px;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: #fff;
+        }
+        .btn-copy { background: #0f172a; }
+        .btn-viber { background: #7360f2; }
+        .btn-phone { background: #10b981; }
+
+        .sample-note {
+            font-size: 11px;
+            color: #64748b;
+            margin-top: 8px;
+            line-height: 1.4;
+        }
+
+        @media (max-width: 820px) {
+            .showcase-layout { flex-direction: column; padding: 6px 6px 0; gap: 8px; }
+            .selector-panel {
+                width: 100%;
+                max-height: none;
+                position: static;
+                padding: 10px;
+                border-radius: 12px;
+            }
+            .template-list {
+                flex-direction: row;
+                overflow-x: auto;
+                overflow-y: hidden;
+                padding-bottom: 6px;
+                gap: 6px;
+            }
+            .tpl-card { min-width: 185px; padding: 8px 10px; flex-shrink: 0; }
+            .preview-bar { padding: 8px 10px; }
+            #btnDesktop { display: none; }
+            .stage { padding: 0; background: transparent; }
+            #showcaseFrame.mobile-view {
+                width: 100%;
+                border: none;
+                border-radius: 14px;
+                box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+            }
+            .order-section { padding: 12px; margin-bottom: 18px; }
+            .selected-summary { width: 100%; font-size: 13px; }
+            .contact-buttons { width: 100%; }
+            .btn-order { flex: 1; justify-content: center; padding: 10px 8px; font-size: 12px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="topbar">
+        <h1>💍 မင်္ဂလာဖိတ်စာ ဒီဇိုင်းနမူနာ (၁၆) မျိုး</h1>
+        <p>ဒီဇိုင်းများ၏အောက်ဆုံးတွင် ဆက်သွယ်ရန်ပါရှိပါသည်</p>
+    </header>
+
+    <div class="showcase-layout">
+        <aside class="selector-panel">
+            <div class="selector-title">
+                <span>🎨 ဒီဇိုင်းရွေးရန် (ဘေးဆွဲပါ)</span>
+                <small id="tplCountBadge" style="color:#64748b;">16 Designs</small>
+            </div>
+            <div id="templateList" class="template-list"></div>
+        </aside>
+
+        <div class="preview-column">
+            <main class="preview-area">
+                <div class="preview-bar">
+                    <span id="currentDesignLabel" class="current-badge">ရွေးချယ်ထားသည် - နံပါတ် (1)</span>
+                    <div class="bar-actions">
+                        <button type="button" id="btnReplayEnv" class="btn">✉️ စာအိတ်အဖွင့် ပြန်ကြည့်မည်</button>
+                        <button type="button" id="btnMobile" class="btn active">📱 ဖုန်းပုံစံ</button>
+                        <button type="button" id="btnDesktop" class="btn">💻 ကွန်ပျူတာပုံစံ</button>
+                    </div>
+                </div>
+                <div class="stage">
+                    <iframe id="showcaseFrame" src="../templates/classic/index.html" class="mobile-view" scrolling="no"></iframe>
+                </div>
+            </main>
+
+        
+<section class="order-section" aria-label="ဒီဇိုင်းရွေးချယ်ပြီး ဆက်သွယ်ရန်">
+                <div class="order-inner">
+                    <div class="selected-summary">
+                        ရွေးချယ်ထားသော ဒီဇိုင်း - <span id="footerDesignName">နံပါတ် (1) Classic Garden</span><br>
+                        <small style="color:#475569; font-weight:400;">Copy ခလုတ်ကိုနှိပ်၍ Viber (သို့မဟုတ်) ဖုန်းမက်ဆေ့ဖြင့် ပို့ခြင်း၊ သို့မဟုတ် ဖုန်းဖြင့် ဆက်သွယ်၍အပ်နှံနိုင်ပါသည်။</small>
+                    </div>
+                    <div class="contact-buttons">
+                        <button type="button" id="btnCopyChoice" class="btn-order btn-copy">📋 Copy</button>
+                        <a id="btnViberSend" href="#" class="btn-order btn-viber">💬 Viber</a>
+                        <a id="btnPhoneCall" href="tel:+959000000000" class="btn-order btn-phone">📞 ဖုန်းဆက်</a>
+                    </div>
+                </div>
+                <div class="sample-note">
+                    * ပုံ၊ ကာတွန်းနှင့် QR များသည် နမူနာဖြစ်ပြီး ဒီဇိုင်းကိုသာ ရွေးချယ်ပါ။ QR မထည့်ချင်လျှင်လည်း ရပါသည်။ အရောင်ကို စိတ်ကြိုက်ပြောင်းပေးပါမည်။
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script>
+        const SHOP_CONTACT = {
+            phone: '+959891193071',
+            viberNumber: '959891193071',
+            messengerUser: 'your.page.id'
+        };
+
+        const FALLBACK_TEMPLATES = Array.from({ length: 16 }, (_, i) => ({
+            id: i === 0 ? 'classic' : `design-${i + 1}`,
+            folder: 'classic',
+            name: `Design #${i + 1}`,
+            defaultColors: { bg1: '#f5e6c8', card1: '#ffffff', border: '#d97706' }
+        }));
+
+        const makeSvgDataUrl = (svg) => 'data:image/svg+xml;utf8,' + encodeURIComponent(svg.trim());
+
+        const SAMPLE_HEADER_SVG = makeSvgDataUrl(`
+            <svg xmlns="http://www.w3.org/2000/svg" width="600" height="720" viewBox="0 0 600 720">
+                <rect width="600" height="720" fill="#fef3c7"/>
+                <circle cx="300" cy="290" r="145" fill="#fffdf9" stroke="#d97706" stroke-width="6"/>
+                <text x="300" y="510" font-family="sans-serif" font-size="28" font-weight="bold" fill="#78350f" text-anchor="middle">SAMPLE COUPLE PHOTO</text>
+            </svg>
+        `);
+
+        const makePhotoSvg = (num, accent) => makeSvgDataUrl(`
+            <svg xmlns="http://www.w3.org/2000/svg" width="600" height="450" viewBox="0 0 600 450">
+                <rect width="600" height="450" fill="#fffbeb"/>
+                <rect x="24" y="24" width="552" height="402" rx="18" fill="none" stroke="${accent}" stroke-width="5"/>
+                <text x="300" y="220" font-family="sans-serif" font-size="34" font-weight="bold" fill="${accent}" text-anchor="middle">GALLERY #${num}</text>
+            </svg>
+        `);
+
+        const makeCartoonSvg = (num, label) => makeSvgDataUrl(`
+            <svg xmlns="http://www.w3.org/2000/svg" width="240" height="220" viewBox="0 0 240 220">
+                <circle cx="120" cy="105" r="64" fill="#fef3c7" stroke="#d97706" stroke-width="4"/>
+                <text x="120" y="196" font-family="sans-serif" font-size="14" font-weight="bold" fill="#92400e" text-anchor="middle">${label} #${num}</text>
+            </svg>
+        `);
+
+        const SAMPLE_QR_SVG = makeSvgDataUrl(`
+            <svg xmlns="http://www.w3.org/2000/svg" width="220" height="220" viewBox="0 0 220 220">
+                <rect width="220" height="220" rx="14" fill="#ffffff"/>
+                <rect x="14" y="14" width="192" height="192" rx="10" fill="none" stroke="#1e293b" stroke-width="3"/>
+                <rect x="28" y="28" width="44" height="44" fill="none" stroke="#0f172a" stroke-width="6"/>
+                <rect x="40" y="40" width="20" height="20" fill="#0f172a"/>
+                <rect x="148" y="28" width="44" height="44" fill="none" stroke="#0f172a" stroke-width="6"/>
+                <rect x="160" y="40" width="20" height="20" fill="#0f172a"/>
+                <rect x="28" y="148" width="44" height="44" fill="none" stroke="#0f172a" stroke-width="6"/>
+                <rect x="40" y="160" width="20" height="20" fill="#0f172a"/>
+                <text x="110" y="114" font-family="sans-serif" font-size="14" font-weight="bold" fill="#92400e" text-anchor="middle">SAMPLE QR</text>
+            </svg>
+        `);
+
+        const DEFAULT_SHOWCASE_DATA = {
+            id: 'showcase-demo',
+            theme: 'classic',
+            cornerStyle: 'classic-scroll',
+            cornerColor: 'auto',
+            pageTitle: 'မင်္ဂလာဧည့်ခံပွဲ ဖိတ်ကြားလွှာ နမူနာ',
+            headerImage: '../../assets/sample/header.jpg',
+            groomFancyName: 'armifatmifrif;cefY',
+            brideFancyName: 'roD&dar',
+            envelope: {
+                subLabel: 'မင်္ဂလာဧည့်ခံပွဲဖိတ်ကြားလွှာ',
+                groomName: 'armifatmifrif;cefY',
+                brideName: 'roD&dar',
+                inviteNote: 'ခင်မင်ရင်းနှီးစွာဖြင့် ဖိတ်ကြားအပ်ပါသည်',
+                tapHint: '✉️ စာအိတ်လေးကို ထိ၍ ဖိတ်စာဖွင့်ပါ'
+            },
+            illustrations: [
+                '../../assets/sample/cartoon_1.png',
+                '../../assets/sample/cartoon_2.png',
+                '../../assets/sample/cartoon_3.png'
+            ],
+            hostIntroHTML: 'ရန်ကုန်မြို့၊ ဗဟန်းမြို့နယ်နေ\nဦးကျော်ဇေယျ + ဒေါ်ခင်မေသန်း တို့၏ သားကြီး\n@armifatmifrif;cefY\n(B.E. Civil)\nနှင့်\nမန္တလေးမြို့၊ ချမ်းအေးသာစံမြို့နယ်နေ\nဦးမြင့်အောင် + ဒေါ်စန်းစန်းဝင်း တို့၏ သမီးထွေး\n@roD&dar\n(M.B.A)\nတို့၏\nမင်္ဂလာဧည့်ခံပွဲ သို့ ကြွရောက်ချီးမြှင့်ပေးပါရန်',
+            wishes1: 'မင်္ဂလာကျက်သရေ အပေါင်းနှင့် ပြည့်စုံသော နေ့ရက်လေးများ',
+            wishes2: 'ဖြစ်ပါစေကြောင်း ဆုမွန်ကောင်းတောင်း၍',
+            inviteHighlight: 'ခင်မင်ရင်းနှီးစွာဖြင့် ဖိတ်ကြားအပ်ပါသည်',
+            event: {
+                targetDate: '2027-01-01T09:00',
+                date: '၁၃၈၈ ခုနှစ်၊ နတ်တော်လပြည့်ကျော် (၈) ရက်။ (1.1.2027) သောကြာနေ့။',
+                time: 'နံနက် (၉:၀၀) နာရီမှ (၁၁:၀၀) နာရီအထိ',
+                venue: 'မင်္ဂလာခန်းမကြီး၊ ရန်ကုန်မြို့။',
+                mapEmbedUrl: 'https://maps.google.com/maps?q=16.805,96.156&hl=my&z=15&output=embed',
+                mapDirectLink: 'https://maps.google.com'
+            },
+            photos: [
+                '../../assets/sample/photo (1).jpg',
+                '../../assets/sample/photo (2).jpg',
+                '../../assets/sample/photo (3).jpg'
+            ],
+            gift: {
+                topText: 'Mobile Pay များဖြင့် လက်ဖွဲ့လိုပါက အောက်ပါ QR များကို စကန်ဖတ်၍ လက်ဖွဲ့နိုင်ပါသည်။ (နမူနာ)',
+                qrImages: [SAMPLE_QR_SVG, SAMPLE_QR_SVG],
+                bottomText: 'KBZPay / WavePay : 09-xxxxxxxxx (နမူနာအကောင့်)'
+            },
+            music: '../../assets/music/bgm.mp3'
+        };
+
+        function toShowcaseCheckUrl(templateRelativeUrl) {
+            return templateRelativeUrl.replace(/^\.\.\/\.\.\//, '../');
+        }
+
+        function resolveAssetWithFallback(templateUrl, fallbackUrl) {
+            const checkUrl = toShowcaseCheckUrl(templateUrl);
+            return new Promise((resolve) => {
+                if (!checkUrl || checkUrl.startsWith('data:')) {
+                    resolve(templateUrl || fallbackUrl);
+                    return;
+                }
+                const img = new Image();
+                img.onload = () => resolve(templateUrl);
+                img.onerror = () => resolve(fallbackUrl);
+                img.src = checkUrl;
+            });
+        }
+
+        let templates = [];
+        let selectedIndex = 0;
+        let baseData = JSON.parse(JSON.stringify(DEFAULT_SHOWCASE_DATA));
+        let isFrameLoading = false;
+        let skipEnvelopeOnNextLoad = true;
+
+        const frame = document.getElementById('showcaseFrame');
+        const listEl = document.getElementById('templateList');
+        const currentDesignLabel = document.getElementById('currentDesignLabel');
+        const footerDesignName = document.getElementById('footerDesignName');
+
+        function applyFrameHeight(rawHeight) {
+            if (typeof rawHeight !== 'number' || !Number.isFinite(rawHeight) || rawHeight <= 0) return;
+            frame.style.height = Math.max(760, Math.min(Math.round(rawHeight + 24), 8000)) + 'px';
+        }
+
+        function measureFrameContentHeight() {
+            try {
+                const doc = frame.contentDocument;
+                if (!doc || !doc.body) return;
+                const card = doc.querySelector('.container, .invitation-card, .card, main');
+                if (card) {
+                    const rect = card.getBoundingClientRect();
+                    const top = doc.documentElement.getBoundingClientRect().top;
+                    const cardBottom = rect.bottom - top;
+                    if (cardBottom > 500) {
+                        applyFrameHeight(cardBottom + 16);
+                        return;
+                    }
+                }
+                const h = Math.max(doc.body.scrollHeight || 0, doc.documentElement.scrollHeight || 0);
+                if (h > 0) applyFrameHeight(h);
+            } catch (e) {}
+        }
+
+        function getSelectedMessageText() {
+            const tpl = templates[selectedIndex];
+            const num = selectedIndex + 1;
+            const title = tpl ? tpl.name : `Template #${num}`;
+            return `မင်္ဂလာပါရှင့်/ခင်ဗျာ။ မင်္ဂလာဖိတ်စာ ဒီဇိုင်းနံပါတ် (${num}) - "${title}" ကို ရွေးချယ်အပ်နှံလိုပါတယ်။`;
+        }
+
+        function updateContactLinks() {
+            const tpl = templates[selectedIndex];
+            const num = selectedIndex + 1;
+            const label = tpl ? tpl.name : `နံပါတ် (${num})`;
+
+            currentDesignLabel.textContent = `ရွေးချယ်ထားသည် - ${label}`;
+            footerDesignName.textContent = label;
+
+            const phoneEl = document.getElementById('btnPhoneCall');
+            const viberEl = document.getElementById('btnViberSend');
+            if (phoneEl) phoneEl.href = `tel:${SHOP_CONTACT.phone}`;
+            if (viberEl) viberEl.href = `viber://chat?number=${SHOP_CONTACT.viberNumber}`;
+        }
+
+        function sendPreviewPayload(shouldSkipEnvelope = true) {
+            const tpl = templates[selectedIndex];
+            if (!tpl || !frame.contentWindow) return;
+
+            const payload = JSON.parse(JSON.stringify(baseData));
+            payload.theme = tpl.id;
+            payload.customColors = { enabled: false, envEnabled: false };
+
+            frame.contentWindow.postMessage({ type: 'UPDATE_PREVIEW', payload }, '*');
+            if (shouldSkipEnvelope) {
+                frame.contentWindow.postMessage({ type: 'SKIP_ENVELOPE' }, '*');
+            }
+            setTimeout(measureFrameContentHeight, 260);
+        }
+
+        function selectTemplate(index) {
+            selectedIndex = index;
+            const tpl = templates[index];
+            if (!tpl) return;
+
+            document.querySelectorAll('.tpl-card').forEach((card, i) => {
+                card.classList.toggle('active', i === index);
+            });
+
+            updateContactLinks();
+            skipEnvelopeOnNextLoad = true;
+
+            const targetSrc = `../templates/${tpl.folder}/index.html`;
+            const currentSrc = frame.getAttribute('src') || '';
+
+            if (!currentSrc.endsWith(`templates/${tpl.folder}/index.html`)) {
+                isFrameLoading = true;
+                frame.setAttribute('src', targetSrc);
+            } else if (!isFrameLoading) {
+                sendPreviewPayload(true);
+            }
+        }
+
+        function renderTemplateCards() {
+            document.getElementById('tplCountBadge').textContent = `စုစုပေါင်း ${templates.length} မျိုး`;
+            listEl.innerHTML = templates.map((tpl, idx) => {
+                const c = tpl.defaultColors || {};
+                const sw1 = c.bg1 || '#f5e6c8';
+                const sw2 = c.card1 || '#ffffff';
+                const sw3 = c.border || '#d97706';
+                return `
+                    <button type="button" class="tpl-card ${idx === 0 ? 'active' : ''}" data-idx="${idx}">
+                        <span class="tpl-num">${idx + 1}</span>
+                        <div class="tpl-info">
+                            <p class="tpl-name">${tpl.name}</p>
+                            <div class="tpl-swatches">
+                                <span class="swatch" style="background:${sw1}"></span>
+                                <span class="swatch" style="background:${sw2}"></span>
+                                <span class="swatch" style="background:${sw3}"></span>
+                            </div>
+                        </div>
+                    </button>
+                `;
+            }).join('');
+
+            listEl.querySelectorAll('.tpl-card').forEach(btn => {
+                btn.addEventListener('click', () => selectTemplate(Number(btn.dataset.idx)));
+            });
+        }
+
+        async function prepareVerifiedSampleAssets() {
+            baseData.headerImage = await resolveAssetWithFallback('../../assets/sample/header.jpg', SAMPLE_HEADER_SVG);
+            const photoCandidates = ['../../assets/sample/photo (1).jpg', '../../assets/sample/photo (2).jpg', '../../assets/sample/photo (3).jpg'];
+            const photoFallbacks = [makePhotoSvg(1, '#d97706'), makePhotoSvg(2, '#e11d48'), makePhotoSvg(3, '#0d9488')];
+            baseData.photos = await Promise.all(photoCandidates.map((url, i) => resolveAssetWithFallback(url, photoFallbacks[i])));
+            const cartoonCandidates = ['../../assets/sample/cartoon_1.png', '../../assets/sample/cartoon_2.png', '../../assets/sample/cartoon_3.png'];
+            baseData.illustrations = await Promise.all(cartoonCandidates.map((url, i) => resolveAssetWithFallback(url, makeCartoonSvg(i + 1, 'CARTOON'))));
+        }
+
+        async function initShowcase() {
+            try {
+                const res = await fetch('../templates/manifest.json?t=' + Date.now());
+                if (res.ok) {
+                    const data = await res.json();
+                    if (Array.isArray(data) && data.length) templates = data;
+                }
+            } catch (e) {}
+            if (!templates.length) templates = FALLBACK_TEMPLATES;
+
+            await prepareVerifiedSampleAssets();
+            renderTemplateCards();
+            selectTemplate(0);
+        }
+
+        window.addEventListener('message', (event) => {
+            if (event.data && event.data.type === 'FRAME_HEIGHT' && typeof event.data.height === 'number') {
+                measureFrameContentHeight();
+                if (!frame.style.height || frame.style.height === '1200px') {
+                    applyFrameHeight(event.data.height);
+                }
+            }
+        });
+
+        frame.addEventListener('load', () => {
+            isFrameLoading = false;
+            const shouldSkip = skipEnvelopeOnNextLoad;
+            skipEnvelopeOnNextLoad = true;
+            setTimeout(() => {
+                sendPreviewPayload(shouldSkip);
+                measureFrameContentHeight();
+            }, 180);
+            setTimeout(measureFrameContentHeight, 700);
+        });
+
+        document.getElementById('btnReplayEnv').addEventListener('click', () => {
+            skipEnvelopeOnNextLoad = false;
+            sendPreviewPayload(false);
+            if (frame.contentWindow) {
+                frame.contentWindow.postMessage({ type: 'RESET_ENVELOPE' }, '*');
+            }
+        });
+
+        document.getElementById('btnMobile').addEventListener('click', (e) => {
+            frame.className = 'mobile-view';
+            e.target.classList.add('active');
+            document.getElementById('btnDesktop').classList.remove('active');
+            setTimeout(measureFrameContentHeight, 120);
+        });
+
+        document.getElementById('btnDesktop').addEventListener('click', (e) => {
+            frame.className = 'desktop-view';
+            e.target.classList.add('active');
+            document.getElementById('btnMobile').classList.remove('active');
+            setTimeout(measureFrameContentHeight, 120);
+        });
+
+        document.getElementById('btnCopyChoice').addEventListener('click', async () => {
+            const text = getSelectedMessageText();
+            try {
+                await navigator.clipboard.writeText(text);
+                alert('✅ ကူးယူပြီးပါပြီ — Viber တွင် Paste ချပြီး ပို့နိုင်ပါပြီ:\n\n' + text);
+            } catch (err) {
+                prompt('Copy ကူးယူပါ:', text);
+            }
+        });
+
+        const viberBtn = document.getElementById('btnViberSend');
+        if (viberBtn) {
+            viberBtn.addEventListener('click', () => {
+                const text = getSelectedMessageText() + `\n(Viber ဆက်သွယ်ရန်: +${SHOP_CONTACT.viberNumber})`;
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(text).catch(() => {});
+                }
+            });
+        }
+
+        initShowcase();
+    </script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+နောက်ထပ် Template အသစ်တစ်ခု ထပ်ထည့်ချင်ရင် လုပ်ရမယ့် ၃ ဆင့်
+နောက်ပိုင်း မင်းကိုယ်တိုင် Template အသစ် (ဥပမာ - modern-gold) ဖန်တီးပြီး ထပ်ထည့်ချင်တဲ့အခါ—
+
+templates folder အောက်မှာ modern-gold ဆိုတဲ့ folder အသစ်တစ်ခု ဆောက်ပါ။
+
+အဲဒီ templates/modern-gold/ folder ထဲကို မင်းရေးထားတဲ့ index.html နဲ့ style.css နှစ်ဖိုင် ထည့်ပါ (စစချင်း လွယ်အောင် templates/classic/ ထဲက index.html နဲ့ style.css ကို Copy ကူးထည့်ပြီး ဒီဇိုင်းပြင်ရင် ပိုမြန်ပါတယ်)။
+
+templates/manifest.json ကို ဖွင့်ပြီး အောက်ဆုံး ] မပိတ်ခင်မှာ အခုလို ကော်မာ (,) ခံပြီး ထပ်ဖြည့်လိုက်ပါ—
+
+JSON
+  ,
+  {
+    "id": "modern-gold",
+    "name": "16. Modern Gold (ဒီဇိုင်းအသစ်)",
+    "folder": "modern-gold"
+  }
+]
+ဒါဆိုရင် VS Code Live Server မှာ Refresh လုပ်လိုက်တာနဲ့ Admin ရဲ့ Template ရွေးတဲ့နေရာမှာ 16. Modern Gold ဆိုပြီး အလိုအလျောက် တန်းပေါ်လာပါလိမ့်မယ်။

@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>မင်္ဂလာဧည့်ခံပွဲ ဖိတ်ကြားလွှာ</title>
+
+    <!-- Viber / Messenger Preview Tags -->
+    <meta property="og:title" content="မင်္ဂလာဧည့်ခံပွဲ ဖိတ်ကြားလွှာ">
+    <meta property="og:description" content="ခင်မင်ရင်းနှီးစွာဖြင့် ဖိတ်ကြားအပ်ပါသည်">
+    <meta property="og:type" content="website">
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Noto+Sans+Myanmar:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/swiper@11/swiper-bundle.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body data-theme="champagne-silk" class="envelope-locked">
+    <audio id="bgm" preload="auto" loop playsinline>
+        <source id="bgmSource" src="../../assets/music/bgm.mp3" type="audio/mpeg">
+    </audio>
+
+    <button id="bgmToggle" class="bgm-toggle" type="button" aria-label="Toggle music" hidden>🔊</button>
+
+    <!-- 3D မင်္ဂလာဖိတ်စာအိတ် (Luxury Champagne Envelope) -->
+    <div id="envelopeOverlay" class="envelope-overlay" role="button" tabindex="0" aria-label="ဖိတ်စာအိတ်ဖွင့်ရန် နှိပ်ပါ">
+        <div class="envelope-stage">
+            <div class="wedding-envelope" id="weddingEnvelope">
+                <div class="env-back"></div>
+
+                <div class="env-letter">
+                    <div class="env-letter-border">
+                        <span class="env-crest">✦ THE WEDDING OF ✦</span>
+                        <p class="env-sub-label">မင်္ဂလာဧည့်ခံပွဲဖိတ်ကြားလွှာ</p>
+                        <h2 id="envGroomName" class="env-couple-name"></h2>
+                        <div class="env-heart">&amp;</div>
+                        <h2 id="envBrideName" class="env-couple-name"></h2>
+                        <p class="env-invite-note">ခင်မင်ရင်းနှီးစွာဖြင့် ဖိတ်ကြားအပ်ပါသည်</p>
+                    </div>
+                </div>
+
+                <div class="env-pocket-left"></div>
+                <div class="env-pocket-right"></div>
+                <div class="env-pocket-bottom"></div>
+                <div class="env-flap"></div>
+
+                <div class="env-wax-seal">
+                    <span class="seal-ring">❤</span>
+                </div>
+            </div>
+
+            <div class="env-tap-hint">
+                <span>✉️ စာအိတ်လေးကို ထိ၍ ဖိတ်စာဖွင့်ပါ</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- အဓိက ဖိတ်စာစာမျက်နှာ (Champagne Silk Editorial Layout) -->
+    <div class="container">
+        <div class="corner-ornament corner-tl" aria-hidden="true"></div>
+        <div class="corner-ornament corner-tr" aria-hidden="true"></div>
+        <div class="corner-ornament corner-bl" aria-hidden="true"></div>
+        <div class="corner-ornament corner-br" aria-hidden="true"></div>
+
+        <div class="top-ribbon scroll-fade">
+            <span class="ribbon-line"></span>
+            <span class="ribbon-text">SAVE THE DATE • MANGALAR RECEPTION</span>
+            <span class="ribbon-line"></span>
+        </div>
+
+        <div class="header scroll-fade">
+            <div class="arch-photo-frame">
+                <img id="headerImg" src="" alt="Header Photo" class="header-img">
+                <div class="arch-inner-ring"></div>
+            </div>
+
+            <div class="header-title">
+                <div class="couple-row">
+                    <h1 id="groomFancyName" class="fancy-name"></h1>
+                    <div class="ampersand-badge">
+                        <span class="amp-symbol">&amp;</span>
+                        <div class="heart-icon" aria-hidden="true"></div>
+                    </div>
+                    <h1 id="brideFancyName" class="fancy-name"></h1>
+                </div>
+
+                <p class="couple-suffix">တို့၏</p>
+
+                <div class="title-with-icons">
+                    <div class="bird-icon left-bird"></div>
+                    <p class="invite-title">မင်္ဂလာဧည့်ခံပွဲဖိတ်ကြားလွှာ</p>
+                    <div class="bird-icon right-bird"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PNG ကာတွန်းပုံ (၁) - Header အောက် -->
+        <div id="weddingIllustration1" class="wedding-illustration scroll-fade" aria-hidden="true"></div>
+
+        <hr class="scroll-fade">
+
+        <div class="content scroll-fade">
+            <div id="hostIntro" class="host-intro scroll-fade"></div>
+
+            <div class="wishes-card scroll-fade">
+                <p id="wishes1" class="wishes"></p>
+                <p id="wishes2" class="wishes"></p>
+                <p id="inviteHighlight" class="invitation-highlight"></p>
+            </div>
+
+            <!-- PNG ကာတွန်းပုံ (၂) - အလယ်ပိုင်း -->
+            <div id="weddingIllustration2" class="wedding-illustration scroll-fade" aria-hidden="true"></div>
+
+            <hr class="scroll-fade">
+
+            <div class="info-box scroll-fade">
+                <div class="info-row">
+                    <span class="info-badge">📅 နေ့စွဲ</span>
+                    <p><span id="eventDate"></span></p>
+                </div>
+                <div class="info-row">
+                    <span class="info-badge">⏰ အချိန်</span>
+                    <p><span id="eventTime"></span></p>
+                </div>
+                <div class="info-row">
+                    <span class="info-badge">🏛️ နေရာ</span>
+                    <p><span id="eventVenue"></span></p>
+                </div>
+            </div>
+
+            <div class="countdown-box scroll-fade">
+                <p class="countdown-title">✦ မင်္ဂလာပွဲကျင်းပရန် လိုအပ်သောအချိန် ✦</p>
+                <div id="countdownTimer" class="countdown-grid">
+                    <div class="cd-item"><span id="cdDays" class="cd-num">00</span><span class="cd-label">ရက်</span></div>
+                    <div class="cd-item"><span id="cdHours" class="cd-num">00</span><span class="cd-label">နာရီ</span></div>
+                    <div class="cd-item"><span id="cdMins" class="cd-num">00</span><span class="cd-label">မိနစ်</span></div>
+                    <div class="cd-item"><span id="cdSecs" class="cd-num">00</span><span class="cd-label">စက္ကန့်</span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PNG ကာတွန်းပုံ (၃) - Gallery အပေါ် -->
+        <div id="weddingIllustration3" class="wedding-illustration scroll-fade" aria-hidden="true"></div>
+
+        <hr class="scroll-fade">
+        <h2 class="gallery-title scroll-fade">✦ မင်္ဂလာဇနီးမောင်နှံ၏ အမှတ်တရပုံရိပ်များ ✦</h2>
+
+        <div class="swiper-container scroll-fade">
+            <div id="galleryWrapper" class="swiper-wrapper"></div>
+            <div class="swiper-pagination"></div>
+        </div>
+
+        <hr class="scroll-fade">
+        <h2 class="gallery-title scroll-fade">✦ မင်္ဂလာပွဲ ကျင်းပမည့် တည်နေရာ ✦</h2>
+
+        <div class="map-container scroll-fade">
+            <iframe id="mapIframe" src="" style="border:0; width: 100%; display: block;" allowfullscreen="" loading="lazy"></iframe>
+        </div>
+        <a id="mapDirectLink" href="javascript:void(0)" target="_blank" class="map-link scroll-fade">📍 Google Map ဖြင့် လမ်းညွှန်ကြည့်ရှုရန်</a>
+
+        <hr id="giftDivider" class="scroll-fade">
+        <div id="giftSection" class="gift-section">
+            <p id="giftTopText" class="gift-top-text scroll-fade"></p>
+            <div id="giftQrGrid" class="gift-qr-grid scroll-fade"></div>
+            <p id="giftBottomText" class="gift-bottom-text scroll-fade"></p>
+        </div>
+
+        <div class="footer-ornament">❦</div>
+    </div>
+
+    <script src="https://unpkg.com/swiper@11/swiper-bundle.min.js"></script>
+    <!-- Export_Data_Placeholder -->
+    <script src="../../shared/script.js"></script>
+    <script src="../../shared/data-loader.js"></script>
+</body>
+</html>

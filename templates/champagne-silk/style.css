@@ -1,0 +1,793 @@
+@font-face {
+    font-family: 'Win';
+    src: url('../../assets/fonts/Win.TTF') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+}
+
+@keyframes silkShimmer {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+@keyframes floatSlow {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-6px); }
+}
+
+@keyframes sealPulse {
+    0%, 100% { transform: translate(-50%, -50%) scale(1); }
+    50% { transform: translate(-50%, -50%) scale(1.08); }
+}
+
+body {
+    font-family: 'Pyidaungsu', 'Myanmar Text', 'Noto Sans Myanmar', system-ui, sans-serif;
+    background-image: linear-gradient(135deg, #f3e7d3 0%, #e7d3b5 45%, #f6ebe0 100%);
+    background-attachment: fixed;
+    background-size: 240% 240%;
+    animation: silkShimmer 14s ease infinite;
+    display: flex;
+    justify-content: center;
+    min-height: 100vh;
+    color: #3a2918;
+    --border-gold: #b8893b;
+    --ornament-color: #b8893b;
+    --divider-bg: #fcf8f2;
+}
+
+body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url('../../assets/icons/birds_blur.png');
+    background-size: cover;
+    background-position: center;
+    filter: blur(4px) opacity(0.12);
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* Music Button */
+.bgm-toggle {
+    position: fixed;
+    right: 16px;
+    bottom: 16px;
+    z-index: 10001;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    border: 1.5px solid #b8893b;
+    background: linear-gradient(145deg, #fffdf9, #f3e4c8);
+    color: #5c4018;
+    font-size: 18px;
+    cursor: pointer;
+    box-shadow: 0 8px 24px rgba(58, 41, 24, 0.25);
+}
+
+/* Falling Petals */
+.heart {
+    position: fixed;
+    top: -10vh;
+    user-select: none;
+    pointer-events: none;
+    z-index: 9999;
+    animation: fall linear forwards;
+}
+@keyframes fall {
+    0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+}
+
+/* =========================================================
+   MAIN EDITORIAL SILK CONTAINER
+   ========================================================= */
+.container {
+    width: 600px;
+    max-width: 600px;
+    display: flex;
+    flex-direction: column;
+    background: linear-gradient(170deg, rgba(255, 252, 247, 0.96) 0%, rgba(250, 242, 229, 0.95) 55%, rgba(255, 249, 242, 0.97) 100%);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-radius: 28px;
+    border: 2px solid #b8893b;
+    outline: 1px solid rgba(184, 137, 59, 0.45);
+    outline-offset: -10px;
+    box-shadow:
+        0 24px 60px rgba(68, 46, 20, 0.22),
+        inset 0 0 40px rgba(218, 185, 125, 0.18);
+    text-align: center;
+    margin: 24px auto;
+    padding: 26px 0 32px;
+    overflow: hidden;
+    position: relative;
+    transition: opacity 0.65s ease;
+}
+
+/* 4-Corner Ornaments */
+.corner-ornament {
+    position: absolute;
+    width: 96px;
+    height: 96px;
+    color: var(--ornament-color, #b8893b);
+    opacity: 0.9;
+    pointer-events: none;
+    z-index: 5;
+}
+.corner-ornament svg { width: 100%; height: 100%; display: block; }
+.corner-tl { top: 10px; left: 10px; }
+.corner-tr { top: 10px; right: 10px; transform: scaleX(-1); }
+.corner-bl { bottom: 10px; left: 10px; transform: scaleY(-1); }
+.corner-br { bottom: 10px; right: 10px; transform: scale(-1, -1); }
+
+/* Top Editorial Ribbon */
+.top-ribbon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin: 6px auto 18px;
+    padding: 0 36px;
+}
+.ribbon-line {
+    height: 1px;
+    width: 48px;
+    background: linear-gradient(90deg, transparent, #b8893b, transparent);
+}
+.ribbon-text {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 2.5px;
+    color: #8c6222;
+}
+
+/* Cathedral Arch Portrait Frame */
+.header {
+    width: 100%;
+    padding: 0 24px;
+}
+
+.arch-photo-frame {
+    position: relative;
+    width: 390px;
+    max-width: 86%;
+    height: 450px;
+    margin: 0 auto;
+    border-radius: 210px 210px 24px 24px;
+    padding: 9px;
+    background: linear-gradient(145deg, #e5c687, #b8893b, #f3e0b5);
+    box-shadow: 0 18px 40px rgba(72, 48, 18, 0.24);
+}
+
+.header-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    border-radius: 202px 202px 18px 18px;
+    border: 3px solid #fffdf9;
+}
+
+/* Editorial Couple Names Row */
+.header-title {
+    padding: 22px 10px 6px;
+}
+
+.couple-row {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+}
+
+.header-title h1.fancy-name {
+    font-size: 54px;
+    font-family: 'Win', 'Pyidaungsu', 'Myanmar Text', sans-serif;
+    font-weight: 500;
+    margin: 0;
+    line-height: 1.25;
+    color: #9e6b1b;
+    text-shadow:
+        -1.5px -1.5px 0 #ffffff,
+        1.5px -1.5px 0 #ffffff,
+        -1.5px 1.5px 0 #ffffff,
+        1.5px 1.5px 0 #ffffff,
+        0 4px 14px rgba(158, 107, 27, 0.22);
+}
+
+.ampersand-badge {
+    position: relative;
+    width: 56px;
+    height: 56px;
+    margin: 4px auto;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #fffdf8, #f4e4c3);
+    border: 1.5px solid #b8893b;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(184, 137, 59, 0.22);
+}
+
+.amp-symbol {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-style: italic;
+    font-size: 30px;
+    font-weight: 600;
+    color: #9e6b1b;
+    line-height: 1;
+}
+
+.heart-icon {
+    display: none;
+}
+
+.couple-suffix {
+    margin: 10px 0 6px;
+    font-size: 19px;
+    font-weight: 700;
+    color: #5c4018;
+}
+
+/* Silk Ribbon Title */
+.title-with-icons {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    margin: 12px auto 4px;
+    padding: 10px 18px;
+    gap: 10px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #f7ead2 0%, #fffaf0 50%, #f7ead2 100%);
+    border: 1.5px solid #b8893b;
+    box-shadow: 0 6px 18px rgba(184, 137, 59, 0.16);
+}
+
+.invite-title {
+    font-size: 24px;
+    font-weight: 700;
+    margin: 0;
+    color: #7c5112;
+    white-space: nowrap;
+}
+
+.bird-icon {
+    width: 56px;
+    height: 56px;
+    background: url('../../assets/icons/birds_blur.png') center/cover no-repeat;
+    border-radius: 50%;
+    border: 1px solid rgba(184, 137, 59, 0.4);
+}
+.left-bird { transform: scaleX(-1); }
+
+/* Illustration */
+.wedding-illustration {
+    width: 230px;
+    max-width: 78%;
+    margin: 12px auto 4px;
+    align-self: center;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    animation: floatSlow 4s ease-in-out infinite;
+}
+.wedding-illustration .illustration-img {
+    width: 100%;
+    max-height: 210px;
+    object-fit: contain;
+    filter: drop-shadow(0 10px 18px rgba(72, 48, 18, 0.18));
+}
+
+/* Divider */
+hr {
+    width: 440px;
+    max-width: 84%;
+    align-self: center;
+    border: none;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--border-gold, #b8893b), transparent);
+    margin: 26px auto;
+    position: relative;
+    overflow: visible;
+}
+hr::after {
+    content: '❖ ❤ ❖';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    padding: 0 14px;
+    font-size: 13px;
+    letter-spacing: 3px;
+    color: var(--ornament-color, #b8893b);
+    background: var(--divider-bg, #fcf8f2);
+    border-radius: 999px;
+}
+
+/* Content Area */
+.content {
+    width: 100%;
+    padding: 6px 28px 14px;
+    line-height: 1.85;
+    font-size: 16px;
+}
+
+.host-intro {
+    margin: 4px 0 20px;
+    padding: 22px 20px;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid rgba(184, 137, 59, 0.45);
+    box-shadow: 0 10px 28px rgba(72, 48, 18, 0.06);
+}
+.host-intro p { margin: 6px 0; }
+.host-intro .name-line { font-size: 22px; font-weight: 700; color: #8c5a12; margin-top: 10px; }
+.host-intro .and-line { font-size: 18px; font-weight: 700; color: #7c5112; margin: 10px 0; }
+.host-intro .quote { font-weight: 700; color: #8c5a12; }
+.host-intro .latin { font-weight: 700; }
+
+/* Wishes Card */
+.wishes-card {
+    padding: 18px 16px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, rgba(255, 253, 248, 0.9), rgba(248, 237, 216, 0.85));
+    border: 1px dashed #b8893b;
+}
+.wishes {
+    font-size: 19px;
+    font-weight: 700;
+    margin: 4px 0;
+    color: #4a351e;
+}
+.invitation-highlight {
+    font-size: 26px;
+    margin: 14px 0 4px;
+    font-weight: 700;
+    color: #9e6b1b;
+}
+
+/* Editorial Event Info Box */
+.info-box {
+    padding: 18px 20px;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.92);
+    border: 1.5px solid rgba(184, 137, 59, 0.55);
+    box-shadow: 0 10px 26px rgba(72, 48, 18, 0.07);
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.info-row {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    padding-bottom: 10px;
+    border-bottom: 1px dashed rgba(184, 137, 59, 0.35);
+}
+.info-row:last-child {
+    padding-bottom: 0;
+    border-bottom: none;
+}
+
+.info-badge {
+    flex-shrink: 0;
+    min-width: 84px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: #f5e8cf;
+    border: 1px solid rgba(184, 137, 59, 0.5);
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #6e4710;
+    text-align: center;
+}
+
+.info-row p {
+    margin: 0;
+    font-size: 15.5px;
+    font-weight: 700;
+    color: #3a2918;
+    line-height: 1.6;
+}
+
+/* Countdown Box */
+.countdown-box {
+    margin-top: 20px;
+    padding: 20px 16px;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.9);
+    border: 1.5px solid rgba(184, 137, 59, 0.55);
+}
+.countdown-title {
+    margin: 0 0 14px;
+    font-size: 16px;
+    font-weight: 700;
+    color: #8c5a12;
+}
+.countdown-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+.cd-item {
+    padding: 12px 6px;
+    border-radius: 16px;
+    background: linear-gradient(145deg, #5c4018, #3a270d);
+    color: #fdf6e7;
+    border: 1.5px solid #d4af37;
+    box-shadow: 0 8px 18px rgba(58, 39, 13, 0.22);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+.cd-num { font-size: 26px; font-weight: 700; line-height: 1.2; color: #fde68a; }
+.cd-label { font-size: 13px; margin-top: 3px; opacity: 0.95; }
+
+/* Gallery & Map */
+.gallery-title {
+    font-size: 21px;
+    font-weight: 700;
+    margin: 12px 0 14px;
+    padding: 0 16px;
+    color: #7c5112;
+}
+.swiper-container {
+    width: 90%;
+    align-self: center;
+    margin: 10px auto 16px;
+    border-radius: 18px;
+    overflow: hidden;
+    border: 2px solid #b8893b;
+    box-shadow: 0 14px 32px rgba(72, 48, 18, 0.16);
+}
+.swiper-img {
+    width: 100%;
+    height: auto;
+    max-height: 520px;
+    object-fit: contain;
+    display: block;
+}
+
+.map-container {
+    width: 100%;
+    padding: 0 28px 14px;
+}
+.map-container iframe {
+    width: 100%;
+    height: 280px;
+    border-radius: 16px;
+    border: 2px solid #b8893b;
+}
+
+.map-link {
+    display: inline-block;
+    align-self: center;
+    padding: 13px 30px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #6e4b19, #452e0d);
+    color: #fdf6e7;
+    border: 1.5px solid #d4af37;
+    text-decoration: none;
+    font-size: 15.5px;
+    font-weight: 700;
+    margin: 8px 0 12px;
+    box-shadow: 0 10px 24px rgba(69, 46, 13, 0.25);
+    transition: transform 0.2s ease;
+}
+.map-link:hover { transform: translateY(-2px); }
+
+/* Mobile Pay QR Gift Section */
+.gift-section {
+    width: 90%;
+    align-self: center;
+    margin: 8px auto 16px;
+    padding: 22px 18px;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.92);
+    border: 1.5px solid rgba(184, 137, 59, 0.55);
+    text-align: center;
+}
+.gift-top-text {
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.75;
+    margin: 0 0 14px;
+    white-space: pre-line;
+}
+.gift-qr-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px;
+    margin: 14px 0;
+}
+.gift-qr-card {
+    width: 175px;
+    background: #ffffff;
+    padding: 10px;
+    border-radius: 14px;
+    border: 1.5px solid #b8893b;
+    box-shadow: 0 8px 20px rgba(72, 48, 18, 0.12);
+}
+.gift-qr-card img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 8px;
+}
+.gift-bottom-text {
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.75;
+    margin: 12px 0 0;
+    white-space: pre-line;
+}
+
+.footer-ornament {
+    margin-top: 8px;
+    font-size: 24px;
+    color: #b8893b;
+}
+
+/* Smooth Scroll Fade */
+.scroll-fade {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 1.1s ease-out, transform 1.1s ease-out;
+    will-change: opacity, transform;
+}
+.scroll-fade.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Mobile Scaling */
+@media (max-width: 620px) {
+    body { display: block; padding: 8px 0; }
+    .container {
+        width: 600px;
+        max-width: 600px;
+        margin: 0 auto;
+        --scale: calc((100vw - 16px) / 600px);
+        zoom: var(--scale);
+    }
+}
+
+/* =========================================================
+   3D CHAMPAGNE SILK ENVELOPE OVERLAY
+   ========================================================= */
+body.envelope-locked {
+    overflow: hidden;
+}
+body.envelope-locked .container {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.envelope-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 20000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: radial-gradient(circle at center, rgba(42, 31, 18, 0.78), rgba(14, 10, 6, 0.94));
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    cursor: pointer;
+    transition: opacity 0.65s ease, visibility 0.65s ease;
+}
+.envelope-overlay.fade-out {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.envelope-stage {
+    width: 100%;
+    max-width: 440px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    perspective: 1200px;
+}
+
+.wedding-envelope {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 2.85;
+    border-radius: 16px;
+    box-shadow:
+        0 26px 65px rgba(0, 0, 0, 0.65),
+        0 0 0 2px rgba(212, 175, 55, 0.85);
+    transition: transform 0.35s ease;
+}
+.envelope-overlay:hover .wedding-envelope:not(.open) {
+    transform: translateY(-4px) scale(1.015);
+}
+
+.env-back {
+    position: absolute;
+    inset: 0;
+    border-radius: 16px;
+    background: linear-gradient(145deg, #c9ad7f, #9e7e4f);
+    z-index: 1;
+}
+
+.env-letter {
+    position: absolute;
+    left: 5%;
+    right: 5%;
+    bottom: 6%;
+    height: 88%;
+    background: linear-gradient(165deg, #fffefb 0%, #f7eedc 100%);
+    border-radius: 12px;
+    padding: 8px;
+    box-shadow: 0 6px 22px rgba(0, 0, 0, 0.25);
+    z-index: 2;
+    transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.35s;
+}
+
+.env-letter-border {
+    width: 100%;
+    height: 100%;
+    border: 1.5px solid #b8893b;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 12px;
+    text-align: center;
+}
+
+.env-crest {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #9e6b1b;
+    margin-bottom: 2px;
+}
+
+.env-sub-label {
+    margin: 0 0 4px;
+    font-size: clamp(13px, 3.6vw, 15px);
+    font-weight: 700;
+    color: #7c5112;
+}
+
+.env-couple-name {
+    margin: 1px 0;
+    font-family: 'Win', 'Pyidaungsu', 'Myanmar Text', sans-serif;
+    font-size: clamp(25px, 7.2vw, 36px);
+    font-weight: 500;
+    line-height: 1.2;
+    color: #9e6b1b;
+}
+
+.env-heart {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-style: italic;
+    font-size: 18px;
+    font-weight: 700;
+    color: #b8893b;
+    margin: 1px 0;
+}
+
+.env-invite-note {
+    margin: 6px 0 0;
+    font-size: clamp(11px, 3vw, 13px);
+    font-weight: 700;
+    color: #4a351e;
+}
+
+.env-pocket-left,
+.env-pocket-right,
+.env-pocket-bottom {
+    position: absolute;
+    inset: 0;
+    border-radius: 16px;
+    pointer-events: none;
+    z-index: 3;
+}
+
+.env-pocket-left {
+    background: linear-gradient(135deg, #f2e4ca 0%, #dcc398 100%);
+    clip-path: polygon(0 0, 52% 52%, 0 100%);
+}
+.env-pocket-right {
+    background: linear-gradient(225deg, #f2e4ca 0%, #dcc398 100%);
+    clip-path: polygon(100% 0, 48% 52%, 100% 100%);
+}
+.env-pocket-bottom {
+    background: linear-gradient(180deg, #e7d4b2 0%, #cfa972 100%);
+    clip-path: polygon(0 100%, 50% 46%, 100% 100%);
+    filter: drop-shadow(0 -3px 6px rgba(0, 0, 0, 0.16));
+}
+
+.env-flap {
+    position: absolute;
+    inset: 0;
+    border-radius: 16px 16px 0 0;
+    background: linear-gradient(180deg, #f7ebd4 0%, #dec496 100%);
+    clip-path: polygon(0 0, 100% 0, 50% 56%);
+    transform-origin: top center;
+    transition: transform 0.65s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 4;
+    filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.24));
+}
+
+.env-wax-seal {
+    position: absolute;
+    top: 54%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 66px;
+    height: 66px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, #fde68a, #b8893b 70%, #6e4b19 100%);
+    border: 2.5px solid #fef3c7;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45), inset 0 2px 6px rgba(255, 255, 255, 0.65);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 5;
+    animation: sealPulse 2.2s ease-in-out infinite;
+    transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.seal-ring {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 1.5px dashed rgba(254, 243, 199, 0.9);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 21px;
+    color: #fffbeb;
+}
+
+.wedding-envelope.open .env-wax-seal {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.5);
+    animation: none;
+}
+.wedding-envelope.open .env-flap {
+    transform: rotateX(180deg);
+    z-index: 1;
+}
+.wedding-envelope.open .env-letter {
+    transform: translateY(-48%);
+    z-index: 4;
+}
+
+.env-tap-hint {
+    margin-top: 22px;
+    padding: 10px 24px;
+    border-radius: 999px;
+    background: rgba(255, 251, 235, 0.14);
+    border: 1px solid rgba(253, 230, 138, 0.7);
+    color: #fde68a;
+    font-size: 14px;
+    font-weight: 700;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
