@@ -2,12 +2,25 @@ let currentData = {};
 let templatesList = [];
 let uploadedHeaderFile = null;
 let uploadedHeaderObjectUrl = null;
+let uploadedOgFile = null;
+let uploadedOgObjectUrl = null;
 let uploadedMusicFile = null;
 let uploadedMusicObjectUrl = null;
 let uploadedIllustrationFiles = [null, null, null];
 let illustrationUrls = ['', '', ''];
 let galleryItems = [];
 let qrItems = [];
+
+const DEFAULT_HEADER_PLACEHOLDER = 'data:image/svg+xml;utf8,' + encodeURIComponent(`
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="750" viewBox="0 0 600 750">
+    <rect width="600" height="750" fill="#fef3c7"/>
+    <rect x="24" y="24" width="552" height="702" rx="18" fill="none" stroke="#d97706" stroke-width="4" stroke-dasharray="10 8"/>
+    <circle cx="300" cy="310" r="95" fill="#fffbeb" stroke="#d97706" stroke-width="4"/>
+    <text x="300" y="322" font-family="sans-serif" font-size="48" text-anchor="middle">💑</text>
+    <text x="300" y="455" font-family="sans-serif" font-size="24" font-weight="bold" fill="#92400e" text-anchor="middle">HEADER PHOTO</text>
+    <text x="300" y="490" font-family="sans-serif" font-size="16" fill="#b45309" text-anchor="middle">Admin Panel မှ စုံတွဲပုံ ရွေးထည့်ပါ</text>
+</svg>
+`.trim());
 
 const DEFAULT_GIFT_TOP_TEXT = 'Mobile Pay များဖြင့် လက်ဖွဲ့လိုပါက အောက်ပါ QR များကို စကန်ဖတ်၍ လက်ဖွဲ့နိုင်ပါသည်။';
 
@@ -164,10 +177,12 @@ async function initApp() {
             currentData = await res.json();
             fillForm(currentData);
         } else {
+            currentData.headerImage = DEFAULT_HEADER_PLACEHOLDER;
             switchPreviewTemplate(themeSelect.value);
         }
     } catch (e) {
         console.error('JSON ဖတ်မရပါ (VS Code Live Server နဲ့ ဖွင့်ပါ)', e);
+        currentData.headerImage = DEFAULT_HEADER_PLACEHOLDER;
         switchPreviewTemplate(themeSelect.value);
     }
 }
@@ -236,11 +251,36 @@ function fillForm(data) {
     }
     renderQrThumbnails();
 
+    // Header Image Reset & Preview
     if (uploadedHeaderObjectUrl) {
         URL.revokeObjectURL(uploadedHeaderObjectUrl);
         uploadedHeaderObjectUrl = null;
     }
     uploadedHeaderFile = null;
+    const headerPreviewBox = document.getElementById('headerPreviewBox');
+    const headerThumbImg = document.getElementById('headerThumbImg');
+    if (headerPreviewBox && headerThumbImg) {
+        if (data.headerImage && !data.headerImage.startsWith('data:image/svg')) {
+            headerThumbImg.src = data.headerImage;
+            headerPreviewBox.hidden = false;
+        } else {
+            headerThumbImg.src = '';
+            headerPreviewBox.hidden = true;
+            currentData.headerImage = DEFAULT_HEADER_PLACEHOLDER;
+        }
+    }
+
+    // Viber OG Image Reset
+    if (uploadedOgObjectUrl) {
+        URL.revokeObjectURL(uploadedOgObjectUrl);
+        uploadedOgObjectUrl = null;
+    }
+    uploadedOgFile = null;
+    const ogPreviewBox = document.getElementById('ogPreviewBox');
+    if (ogPreviewBox) {
+        ogPreviewBox.hidden = true;
+        document.getElementById('ogThumbImg').src = '';
+    }
 
     if (uploadedMusicObjectUrl) {
         URL.revokeObjectURL(uploadedMusicObjectUrl);
@@ -311,6 +351,10 @@ function collectFormData() {
     currentData.cornerStyle = document.getElementById('f_cornerStyle').value || 'classic-scroll';
     currentData.cornerColor = document.getElementById('f_cornerColor').value || 'auto';
     currentData.pageTitle = document.getElementById('f_pageTitle').value;
+
+    if (!currentData.headerImage) {
+        currentData.headerImage = DEFAULT_HEADER_PLACEHOLDER;
+    }
 
     currentData.groomFancyName = document.getElementById('f_groomFancyName').value;
     currentData.brideFancyName = document.getElementById('f_brideFancyName').value;
@@ -446,17 +490,71 @@ weddingForm.addEventListener('change', (e) => {
 previewFrame.addEventListener('load', sendToPreview);
 
 // Header Image
-document.getElementById('f_headerImageFile').addEventListener('change', (e) => {
-    const file = e.target.files[0];
-    if (!file) return;
-    if (uploadedHeaderObjectUrl) {
-        URL.revokeObjectURL(uploadedHeaderObjectUrl);
+const headerFileInput = document.getElementById('f_headerImageFile');
+if (headerFileInput) {
+    headerFileInput.addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        if (uploadedHeaderObjectUrl) {
+            URL.revokeObjectURL(uploadedHeaderObjectUrl);
+        }
+        uploadedHeaderFile = file;
+        uploadedHeaderObjectUrl = URL.createObjectURL(file);
+        currentData.headerImage = uploadedHeaderObjectUrl;
+
+        const headerThumbImg = document.getElementById('headerThumbImg');
+        const headerPreviewBox = document.getElementById('headerPreviewBox');
+        if (headerThumbImg && headerPreviewBox) {
+            headerThumbImg.src = uploadedHeaderObjectUrl;
+            headerPreviewBox.hidden = false;
+        }
+        sendToPreview();
+    });
+
+    const btnRemoveHeader = document.getElementById('btnRemoveHeader');
+    if (btnRemoveHeader) {
+        btnRemoveHeader.addEventListener('click', () => {
+            if (uploadedHeaderObjectUrl) {
+                URL.revokeObjectURL(uploadedHeaderObjectUrl);
+                uploadedHeaderObjectUrl = null;
+            }
+            uploadedHeaderFile = null;
+            headerFileInput.value = '';
+            currentData.headerImage = DEFAULT_HEADER_PLACEHOLDER;
+
+            const headerThumbImg = document.getElementById('headerThumbImg');
+            const headerPreviewBox = document.getElementById('headerPreviewBox');
+            if (headerThumbImg && headerPreviewBox) {
+                headerThumbImg.src = '';
+                headerPreviewBox.hidden = true;
+            }
+            sendToPreview();
+        });
     }
-    uploadedHeaderFile = file;
-    uploadedHeaderObjectUrl = URL.createObjectURL(file);
-    currentData.headerImage = uploadedHeaderObjectUrl;
-    sendToPreview();
-});
+}
+
+// Viber / OG Link Preview Image
+const ogFileInput = document.getElementById('f_ogImageFile');
+if (ogFileInput) {
+    ogFileInput.addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        if (uploadedOgObjectUrl) URL.revokeObjectURL(uploadedOgObjectUrl);
+        uploadedOgFile = file;
+        uploadedOgObjectUrl = URL.createObjectURL(file);
+        document.getElementById('ogThumbImg').src = uploadedOgObjectUrl;
+        document.getElementById('ogPreviewBox').hidden = false;
+    });
+
+    document.getElementById('btnRemoveOg').addEventListener('click', () => {
+        if (uploadedOgObjectUrl) URL.revokeObjectURL(uploadedOgObjectUrl);
+        uploadedOgFile = null;
+        uploadedOgObjectUrl = null;
+        ogFileInput.value = '';
+        document.getElementById('ogThumbImg').src = '';
+        document.getElementById('ogPreviewBox').hidden = true;
+    });
+}
 
 // Music Upload & Drag/Drop
 function handleMusicFile(file) {
@@ -693,7 +791,6 @@ document.getElementById('btnExportZip').addEventListener('click', async () => {
 
         css = css.replace(/\.\.\/\.\.\/assets\//g, 'assets/');
 
-        zip.file('index.html', html);
         zip.file('style.css', css);
         zip.file('script.js', scriptJs);
         zip.file('data-loader.js', loaderJs);
@@ -725,6 +822,28 @@ document.getElementById('btnExportZip').addEventListener('click', async () => {
             await addAsset(data.headerImage.replace('../../', '../'), headerZipPath);
             data.headerImage = headerZipPath;
         }
+
+        // Viber / Messenger Link Preview (og:image) ထည့်သွင်းခြင်း
+        let ogZipPath = (data.headerImage && !data.headerImage.startsWith('data:'))
+            ? data.headerImage
+            : 'image/header.jpg';
+        if (uploadedOgFile) {
+            const ogExt = getFileExtension(uploadedOgFile, 'jpg');
+            ogZipPath = `image/og_preview.${ogExt}`;
+            zip.file(ogZipPath, uploadedOgFile);
+        }
+        if (/<meta property="og:image" content="[^"]*">/i.test(html)) {
+            html = html.replace(
+                /<meta property="og:image" content="[^"]*">/i,
+                `<meta property="og:image" content="${ogZipPath}">`
+            );
+        } else {
+            html = html.replace(
+                /<\/head>/i,
+                `    <meta property="og:image" content="${ogZipPath}">\n</head>`
+            );
+        }
+        zip.file('index.html', html);
 
         data.illustrations = ['', '', ''];
         for (let i = 0; i < 3; i++) {
@@ -805,9 +924,7 @@ function setMapLinksFromCoords(lat, lng) {
     const fixedLat = Number(lat).toFixed(6);
     const fixedLng = Number(lng).toFixed(6);
 
-    // 1. Google Map Embed URL (Iframe အတွက်)
     const embedUrl = `https://maps.google.com/maps?q=${fixedLat},${fixedLng}&hl=my&z=16&output=embed`;
-    // 2. Google Map Direct Link (ခလုတ်နှိပ်လျှင် ဖွင့်ရန်)
     const directUrl = `https://www.google.com/maps/search/?api=1&query=${fixedLat},${fixedLng}`;
 
     document.getElementById('f_mapEmbedUrl').value = embedUrl;
@@ -828,19 +945,15 @@ function updateAdminMapMarker(lat, lng, zoom = 16) {
 
 function extractCoordsFromGoogleUrl(text) {
     if (!text) return null;
-    // 1. @lat,lng ပုံစံ
     const atMatch = text.match(/@(-?\d+\.\d+),(-?\d+\.\d+)/);
     if (atMatch) return { lat: parseFloat(atMatch[1]), lng: parseFloat(atMatch[2]) };
 
-    // 2. ?q=lat,lng သို့မဟုတ် query=lat,lng ပုံစံ
     const qMatch = text.match(/[?&](?:q|query|ll)=(-?\d+\.\d+),(-?\d+\.\d+)/);
     if (qMatch) return { lat: parseFloat(qMatch[1]), lng: parseFloat(qMatch[2]) };
 
-    // 3. !3dLAT!4dLNG ပုံစံ
     const bangMatch = text.match(/!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/);
     if (bangMatch) return { lat: parseFloat(bangMatch[1]), lng: parseFloat(bangMatch[2]) };
 
-    // 4. ရိုးရိုး Lat, Lng ဂဏန်းတိုက်ရိုက်ရိုက်ထည့်လျှင်
     const rawMatch = text.trim().match(/^(-?\d+\.\d+)\s*,\s*(-?\d+\.\d+)$/);
     if (rawMatch) return { lat: parseFloat(rawMatch[1]), lng: parseFloat(rawMatch[2]) };
 
@@ -851,7 +964,6 @@ function handleSmartMapInput(rawText) {
     const text = (rawText || '').trim();
     if (!text) return false;
 
-    // (က) Google Maps မှ <iframe src="..."></iframe> ကုဒ်တစ်ခုလုံး ကူးထည့်လျှင် src လင့်ကို ခွဲထုတ်မည်
     const iframeSrcMatch = text.match(/src=["']([^"']+)["']/i);
     if (iframeSrcMatch) {
         document.getElementById('f_mapEmbedUrl').value = iframeSrcMatch[1];
@@ -864,7 +976,6 @@ function handleSmartMapInput(rawText) {
         return true;
     }
 
-    // (ခ) Google Maps URL သို့မဟုတ် Lat,Lng ပါလျှင် နှစ်ခုလုံး Auto ဖြည့်မည်
     const coords = extractCoordsFromGoogleUrl(text);
     if (coords) {
         updateAdminMapMarker(coords.lat, coords.lng, 17);
@@ -904,7 +1015,6 @@ function initAdminMapPicker() {
     const searchBtn = document.getElementById('btnSearchMap');
     const embedInput = document.getElementById('f_mapEmbedUrl');
 
-    // Embed URL box ထဲ <iframe> ကုဒ်တစ်ခုလုံး Paste ချမိရင်လည်း src="" ကို အလိုအလျောက် သန့်စင်ပေးမည်
     embedInput.addEventListener('input', () => {
         const val = embedInput.value;
         const m = val.match(/src=["']([^"']+)["']/i);
@@ -914,7 +1024,6 @@ function initAdminMapPicker() {
         }
     });
 
-    // Search Box ထဲ Google Maps Link Paste ချလိုက်သည်နှင့် ချက်ချင်း အလုပ်လုပ်မည်
     searchInput.addEventListener('paste', () => {
         setTimeout(() => {
             if (handleSmartMapInput(searchInput.value)) {
