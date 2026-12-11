@@ -203,9 +203,14 @@ textarea {
     font-size: 13px;
     font-weight: 700;
     cursor: pointer;
-    transition: background 0.2s ease;
+    transition: all 0.2s ease;
 }
-.btn-add-photo:hover { background: #dbeafe; }
+.btn-add-photo:hover,
+.btn-add-photo.drag-over {
+    background: #dbeafe;
+    border-color: #1d4ed8;
+    transform: scale(1.01);
+}
 
 .gallery-meta {
     display: flex;

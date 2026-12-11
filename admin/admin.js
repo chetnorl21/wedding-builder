@@ -195,6 +195,7 @@ function fillForm(data) {
     const themeDefaults = getTemplateDefaultColors(validTheme);
 
     document.getElementById('f_id').value = data.id || 'wedding-client';
+    document.getElementById('f_siteUrl').value = data.siteUrl || '';
     themeSelect.value = validTheme;
     document.getElementById('f_cornerStyle').value = data.cornerStyle || 'classic-scroll';
     document.getElementById('f_cornerColor').value = data.cornerColor || 'auto';
@@ -347,6 +348,7 @@ function renderQrThumbnails() {
 
 function collectFormData() {
     currentData.id = document.getElementById('f_id').value.trim() || 'wedding';
+    currentData.siteUrl = document.getElementById('f_siteUrl').value.trim();
     currentData.theme = themeSelect.value || 'classic';
     currentData.cornerStyle = document.getElementById('f_cornerStyle').value || 'classic-scroll';
     currentData.cornerColor = document.getElementById('f_cornerColor').value || 'auto';
@@ -489,82 +491,100 @@ weddingForm.addEventListener('change', (e) => {
 });
 previewFrame.addEventListener('load', sendToPreview);
 
-// Header Image
-const headerFileInput = document.getElementById('f_headerImageFile');
-if (headerFileInput) {
-    headerFileInput.addEventListener('change', (e) => {
-        const file = e.target.files[0];
-        if (!file) return;
+// =========================================================
+// UNIVERSAL DRAG & DROP HELPER
+// =========================================================
+function setupUniversalDropZone(zoneId, inputId, onFilesSelected) {
+    const zone = document.getElementById(zoneId);
+    const input = document.getElementById(inputId);
+    if (!zone || !input) return;
+
+    zone.addEventListener('click', (e) => {
+        if (e.target !== input) input.click();
+    });
+
+    zone.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        zone.classList.add('drag-over');
+    });
+
+    zone.addEventListener('dragleave', () => {
+        zone.classList.remove('drag-over');
+    });
+
+    zone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        zone.classList.remove('drag-over');
+        if (e.dataTransfer.files && e.dataTransfer.files.length > 0) {
+            onFilesSelected(e.dataTransfer.files);
+        }
+    });
+
+    input.addEventListener('change', (e) => {
+        if (e.target.files && e.target.files.length > 0) {
+            onFilesSelected(e.target.files);
+            e.target.value = '';
+        }
+    });
+}
+
+// 1. Header Image (Browse & Drag/Drop)
+function applyHeaderFile(file) {
+    if (!file || !file.type.startsWith('image/')) return;
+    if (uploadedHeaderObjectUrl) URL.revokeObjectURL(uploadedHeaderObjectUrl);
+    uploadedHeaderFile = file;
+    uploadedHeaderObjectUrl = URL.createObjectURL(file);
+    currentData.headerImage = uploadedHeaderObjectUrl;
+
+    document.getElementById('headerThumbImg').src = uploadedHeaderObjectUrl;
+    document.getElementById('headerPreviewBox').hidden = false;
+    sendToPreview();
+}
+setupUniversalDropZone('headerDropZone', 'f_headerImageFile', (files) => applyHeaderFile(files[0]));
+
+const btnRemoveHeader = document.getElementById('btnRemoveHeader');
+if (btnRemoveHeader) {
+    btnRemoveHeader.addEventListener('click', () => {
         if (uploadedHeaderObjectUrl) {
             URL.revokeObjectURL(uploadedHeaderObjectUrl);
+            uploadedHeaderObjectUrl = null;
         }
-        uploadedHeaderFile = file;
-        uploadedHeaderObjectUrl = URL.createObjectURL(file);
-        currentData.headerImage = uploadedHeaderObjectUrl;
-
-        const headerThumbImg = document.getElementById('headerThumbImg');
-        const headerPreviewBox = document.getElementById('headerPreviewBox');
-        if (headerThumbImg && headerPreviewBox) {
-            headerThumbImg.src = uploadedHeaderObjectUrl;
-            headerPreviewBox.hidden = false;
-        }
+        uploadedHeaderFile = null;
+        document.getElementById('f_headerImageFile').value = '';
+        currentData.headerImage = DEFAULT_HEADER_PLACEHOLDER;
+        document.getElementById('headerThumbImg').src = '';
+        document.getElementById('headerPreviewBox').hidden = true;
         sendToPreview();
     });
-
-    const btnRemoveHeader = document.getElementById('btnRemoveHeader');
-    if (btnRemoveHeader) {
-        btnRemoveHeader.addEventListener('click', () => {
-            if (uploadedHeaderObjectUrl) {
-                URL.revokeObjectURL(uploadedHeaderObjectUrl);
-                uploadedHeaderObjectUrl = null;
-            }
-            uploadedHeaderFile = null;
-            headerFileInput.value = '';
-            currentData.headerImage = DEFAULT_HEADER_PLACEHOLDER;
-
-            const headerThumbImg = document.getElementById('headerThumbImg');
-            const headerPreviewBox = document.getElementById('headerPreviewBox');
-            if (headerThumbImg && headerPreviewBox) {
-                headerThumbImg.src = '';
-                headerPreviewBox.hidden = true;
-            }
-            sendToPreview();
-        });
-    }
 }
 
-// Viber / OG Link Preview Image
-const ogFileInput = document.getElementById('f_ogImageFile');
-if (ogFileInput) {
-    ogFileInput.addEventListener('change', (e) => {
-        const file = e.target.files[0];
-        if (!file) return;
-        if (uploadedOgObjectUrl) URL.revokeObjectURL(uploadedOgObjectUrl);
-        uploadedOgFile = file;
-        uploadedOgObjectUrl = URL.createObjectURL(file);
-        document.getElementById('ogThumbImg').src = uploadedOgObjectUrl;
-        document.getElementById('ogPreviewBox').hidden = false;
-    });
-
-    document.getElementById('btnRemoveOg').addEventListener('click', () => {
-        if (uploadedOgObjectUrl) URL.revokeObjectURL(uploadedOgObjectUrl);
-        uploadedOgFile = null;
-        uploadedOgObjectUrl = null;
-        ogFileInput.value = '';
-        document.getElementById('ogThumbImg').src = '';
-        document.getElementById('ogPreviewBox').hidden = true;
-    });
+// 2. Viber / OG Link Preview Image (Browse & Drag/Drop)
+function applyOgFile(file) {
+    if (!file || !file.type.startsWith('image/')) return;
+    if (uploadedOgObjectUrl) URL.revokeObjectURL(uploadedOgObjectUrl);
+    uploadedOgFile = file;
+    uploadedOgObjectUrl = URL.createObjectURL(file);
+    document.getElementById('ogThumbImg').src = uploadedOgObjectUrl;
+    document.getElementById('ogPreviewBox').hidden = false;
 }
+setupUniversalDropZone('ogDropZone', 'f_ogImageFile', (files) => applyOgFile(files[0]));
 
-// Music Upload & Drag/Drop
+document.getElementById('btnRemoveOg').addEventListener('click', () => {
+    if (uploadedOgObjectUrl) URL.revokeObjectURL(uploadedOgObjectUrl);
+    uploadedOgFile = null;
+    uploadedOgObjectUrl = null;
+    document.getElementById('f_ogImageFile').value = '';
+    document.getElementById('ogThumbImg').src = '';
+    document.getElementById('ogPreviewBox').hidden = true;
+});
+
+// 3. Music Upload & Drag/Drop
 function handleMusicFile(file) {
     if (!file || !file.type.startsWith('audio/')) {
         alert('ကျေးဇူးပြု၍ သီချင်းဖိုင် (MP3, M4A, WAV) ကိုသာ ရွေးချယ်ပါ။');
         return;
     }
-    if (uploadedMusicObjectUrl) {
-        URL.revokeObjectURL(uploadedMusicObjectUrl);
-    }
+    if (uploadedMusicObjectUrl) URL.revokeObjectURL(uploadedMusicObjectUrl);
     uploadedMusicFile = file;
     uploadedMusicObjectUrl = URL.createObjectURL(file);
     currentData.music = uploadedMusicObjectUrl;
@@ -574,24 +594,8 @@ function handleMusicFile(file) {
     musicPreviewBox.hidden = false;
     sendToPreview();
 }
+setupUniversalDropZone('musicDropZone', 'f_musicFile', (files) => handleMusicFile(files[0]));
 
-musicDropZone.addEventListener('click', () => musicFileInput.click());
-musicFileInput.addEventListener('change', (e) => {
-    handleMusicFile(e.target.files[0]);
-    e.target.value = '';
-});
-musicDropZone.addEventListener('dragover', (e) => {
-    e.preventDefault();
-    musicDropZone.classList.add('drag-over');
-});
-musicDropZone.addEventListener('dragleave', () => musicDropZone.classList.remove('drag-over'));
-musicDropZone.addEventListener('drop', (e) => {
-    e.preventDefault();
-    musicDropZone.classList.remove('drag-over');
-    if (e.dataTransfer.files && e.dataTransfer.files.length > 0) {
-        handleMusicFile(e.dataTransfer.files[0]);
-    }
-});
 btnRemoveMusic.addEventListener('click', () => {
     if (uploadedMusicObjectUrl) {
         URL.revokeObjectURL(uploadedMusicObjectUrl);
@@ -605,7 +609,7 @@ btnRemoveMusic.addEventListener('click', () => {
     sendToPreview();
 });
 
-// Cartoon Illustrations (3 Slots)
+// 4. Cartoon Illustrations (3 Slots)
 function handleIllustrationSlot(slotIndex, file) {
     if (!file || !file.type.startsWith('image/')) return;
     if (uploadedIllustrationFiles[slotIndex] && illustrationUrls[slotIndex]) {
@@ -622,28 +626,11 @@ function handleIllustrationSlot(slotIndex, file) {
 
 [0, 1, 2].forEach(slotIndex => {
     const num = slotIndex + 1;
-    const zone = document.getElementById(`illDropZone${num}`);
-    const input = document.getElementById(`f_illustrationFile${num}`);
-    const removeBtn = document.getElementById(`btnRemoveIll${num}`);
+    setupUniversalDropZone(`illDropZone${num}`, `f_illustrationFile${num}`, (files) => {
+        handleIllustrationSlot(slotIndex, files[0]);
+    });
 
-    zone.addEventListener('click', () => input.click());
-    input.addEventListener('change', (e) => {
-        handleIllustrationSlot(slotIndex, e.target.files[0]);
-        e.target.value = '';
-    });
-    zone.addEventListener('dragover', (e) => {
-        e.preventDefault();
-        zone.classList.add('drag-over');
-    });
-    zone.addEventListener('dragleave', () => zone.classList.remove('drag-over'));
-    zone.addEventListener('drop', (e) => {
-        e.preventDefault();
-        zone.classList.remove('drag-over');
-        if (e.dataTransfer.files && e.dataTransfer.files.length > 0) {
-            handleIllustrationSlot(slotIndex, e.dataTransfer.files[0]);
-        }
-    });
-    removeBtn.addEventListener('click', () => {
+    document.getElementById(`btnRemoveIll${num}`).addEventListener('click', () => {
         if (uploadedIllustrationFiles[slotIndex] && illustrationUrls[slotIndex]) {
             URL.revokeObjectURL(illustrationUrls[slotIndex]);
         }
@@ -655,20 +642,17 @@ function handleIllustrationSlot(slotIndex, file) {
     });
 });
 
-// Gallery Photos
-document.getElementById('f_galleryFiles').addEventListener('change', (e) => {
-    const newFiles = Array.from(e.target.files);
-    if (newFiles.length === 0) return;
-
-    newFiles.forEach(file => {
-        galleryItems.push({
-            src: URL.createObjectURL(file),
-            file: file,
-            origPath: null
-        });
+// 5. Gallery Photos (Browse & Drag/Drop)
+setupUniversalDropZone('galleryDropZone', 'f_galleryFiles', (files) => {
+    Array.from(files).forEach(file => {
+        if (file.type.startsWith('image/')) {
+            galleryItems.push({
+                src: URL.createObjectURL(file),
+                file: file,
+                origPath: null
+            });
+        }
     });
-
-    e.target.value = '';
     renderGalleryThumbnails();
     sendToPreview();
 });
@@ -693,20 +677,17 @@ btnClearGallery.addEventListener('click', () => {
     sendToPreview();
 });
 
-// QR Photos
-document.getElementById('f_qrFiles').addEventListener('change', (e) => {
-    const newFiles = Array.from(e.target.files);
-    if (newFiles.length === 0) return;
-
-    newFiles.forEach(file => {
-        qrItems.push({
-            src: URL.createObjectURL(file),
-            file: file,
-            origPath: null
-        });
+// 6. QR Photos (Browse & Drag/Drop)
+setupUniversalDropZone('qrDropZone', 'f_qrFiles', (files) => {
+    Array.from(files).forEach(file => {
+        if (file.type.startsWith('image/')) {
+            qrItems.push({
+                src: URL.createObjectURL(file),
+                file: file,
+                origPath: null
+            });
+        }
     });
-
-    e.target.value = '';
     renderQrThumbnails();
     sendToPreview();
 });
@@ -823,7 +804,7 @@ document.getElementById('btnExportZip').addEventListener('click', async () => {
             data.headerImage = headerZipPath;
         }
 
-        // Viber / Messenger Link Preview (og:image) ထည့်သွင်းခြင်း
+        // Viber / Messenger Link Preview (og:title, og:image, og:url) ထည့်သွင်းခြင်း
         let ogZipPath = (data.headerImage && !data.headerImage.startsWith('data:'))
             ? data.headerImage
             : 'image/header.jpg';
@@ -832,17 +813,52 @@ document.getElementById('btnExportZip').addEventListener('click', async () => {
             ogZipPath = `image/og_preview.${ogExt}`;
             zip.file(ogZipPath, uploadedOgFile);
         }
-        if (/<meta property="og:image" content="[^"]*">/i.test(html)) {
+
+        const rawSiteUrl = (document.getElementById('f_siteUrl')?.value || '').trim();
+        const cleanBaseUrl = rawSiteUrl ? rawSiteUrl.replace(/\/+$/, '') + '/' : '';
+        const fullOgImageUrl = cleanBaseUrl ? `${cleanBaseUrl}${ogZipPath}` : ogZipPath;
+
+        // 1. og:title ပြောင်းခြင်း
+        if (/<meta property="og:title" content="[^"]*">/i.test(html)) {
             html = html.replace(
-                /<meta property="og:image" content="[^"]*">/i,
-                `<meta property="og:image" content="${ogZipPath}">`
+                /<meta property="og:title" content="[^"]*">/i,
+                `<meta property="og:title" content="${data.pageTitle}">`
             );
         } else {
             html = html.replace(
                 /<\/head>/i,
-                `    <meta property="og:image" content="${ogZipPath}">\n</head>`
+                `    <meta property="og:title" content="${data.pageTitle}">\n</head>`
             );
         }
+
+        // 2. og:image (Full URL) ပြောင်းခြင်း
+        if (/<meta property="og:image" content="[^"]*">/i.test(html)) {
+            html = html.replace(
+                /<meta property="og:image" content="[^"]*">/i,
+                `<meta property="og:image" content="${fullOgImageUrl}">`
+            );
+        } else {
+            html = html.replace(
+                /<\/head>/i,
+                `    <meta property="og:image" content="${fullOgImageUrl}">\n</head>`
+            );
+        }
+
+        // 3. og:url ထည့်ခြင်း
+        if (cleanBaseUrl) {
+            if (/<meta property="og:url" content="[^"]*">/i.test(html)) {
+                html = html.replace(
+                    /<meta property="og:url" content="[^"]*">/i,
+                    `<meta property="og:url" content="${cleanBaseUrl}">`
+                );
+            } else {
+                html = html.replace(
+                    /<\/head>/i,
+                    `    <meta property="og:url" content="${cleanBaseUrl}">\n</head>`
+                );
+            }
+        }
+
         zip.file('index.html', html);
 
         data.illustrations = ['', '', ''];

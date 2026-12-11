@@ -168,7 +168,7 @@
                 </div>
 
                 <div class="form-group">
-                    <label>Website ခေါင်းစဉ် (Page Title)</label>
+                    <label>Website ခေါင်းစဉ် (Page Title & Viber Link Title)</label>
                     <input type="text" id="f_pageTitle">
                 </div>
 
@@ -183,26 +183,36 @@
                     </div>
                 </div>
 
-                <!-- Header ဓာတ်ပုံ ရွေးရန် -->
+                <!-- Header ဓာတ်ပုံ ရွေးရန် (Drag & Drop) -->
                 <div class="form-group" style="background:#f8fafc; border:1.5px solid #cbd5e1; border-radius:10px; padding:10px;">
                     <label style="color:#0f172a;">🖼️ Header ဓာတ်ပုံ ရွေးရန် (အဓိက စုံတွဲပုံ)</label>
-                    <input type="file" id="f_headerImageFile" accept="image/*">
+                    <div id="headerDropZone" class="drop-zone" style="border-color:#64748b; background:#fff; color:#334155;">
+                        <span>📂 ပုံရွေးရန် နှိပ်ပါ (သို့) ဒီနေရာသို့ ဆွဲထည့်ပါ</span>
+                        <input type="file" id="f_headerImageFile" accept="image/*" hidden>
+                    </div>
                     <div id="headerPreviewBox" style="margin-top:8px; display:flex; align-items:center; gap:10px;" hidden>
                         <img id="headerThumbImg" src="" alt="Header Preview" style="width:72px; height:90px; object-fit:cover; border-radius:6px; border:1px solid #cbd5e1;">
                         <button type="button" id="btnRemoveHeader" class="btn secondary" style="padding:4px 10px; font-size:12px;">❌ ဖယ်မည်</button>
                     </div>
                 </div>
 
-                <!-- Viber / Messenger Link Preview Image -->
+                <!-- Viber / Messenger Link Preview Image (Drag & Drop + GitHub URL) -->
                 <div class="form-group" style="background:#f5f3ff; border:1.5px solid #c4b5fd; border-radius:10px; padding:10px;">
                     <label style="color:#4c1d95;">💬 Viber / Messenger လင့်ပို့လျှင် ပေါ်မည့်ပုံ (OG Image)</label>
-                    <input type="file" id="f_ogImageFile" accept="image/*">
+                    <div id="ogDropZone" class="drop-zone" style="border-color:#8b5cf6; background:#fff; color:#5b21b6;">
+                        <span>📂 ပုံရွေးရန် နှိပ်ပါ (သို့) ဒီနေရာသို့ ဆွဲထည့်ပါ</span>
+                        <input type="file" id="f_ogImageFile" accept="image/*" hidden>
+                    </div>
                     <div id="ogPreviewBox" style="margin-top:8px; display:flex; align-items:center; gap:10px;" hidden>
                         <img id="ogThumbImg" src="" alt="OG Preview" style="width:96px; height:54px; object-fit:cover; border-radius:6px; border:1px solid #cbd5e1;">
                         <button type="button" id="btnRemoveOg" class="btn secondary" style="padding:4px 10px; font-size:12px;">❌ ဖယ်မည်</button>
                     </div>
+                    <div style="margin-top:8px;">
+                        <label style="color:#4c1d95; font-size:12px;">🌐 GitHub Pages URL (Viber တွင် ပုံပေါ်စေရန်)</label>
+                        <input type="text" id="f_siteUrl" placeholder="https://chetnorl21.github.io/phyolay-Maypoe-Wedding-Invitation/">
+                    </div>
                     <small style="display:block; color:#5b21b6; font-size:11px; margin-top:4px;">
-                        💡 မထည့်ထားပါက Header ဓာတ်ပုံကို အလိုအလျောက် သုံးပါမည် (အလျားလိုက် 1200×630px နှင့် 1MB အောက်ပုံဆို Viber တွင် ပိုလှပမြန်ဆန်ပါသည်)။
+                        💡 GitHub URL ထည့်ထားပါက Zip ထုတ်သည့်အခါ <code>og:image</code> နှင့် <code>og:title</code> ကို Full URL အဖြစ် အလိုအလျောက် ပြောင်းပေးပါမည်။
                     </small>
                 </div>
 
@@ -210,7 +220,6 @@
                 <div class="form-group">
                     <label>🧸 မင်္ဂလာကာတွန်း / အလှဆင်ပုံ (PNG - ၃ နေရာ)</label>
                     <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap:8px;">
-                        <!-- နေရာ (၁) -->
                         <div style="text-align:center;">
                             <small style="font-weight:700; color:#475569;">၁. Header အောက်</small>
                             <div id="illDropZone1" class="drop-zone" style="padding:8px 4px; font-size:11.5px; margin-top:4px;">
@@ -223,7 +232,6 @@
                             </div>
                         </div>
 
-                        <!-- နေရာ (၂) -->
                         <div style="text-align:center;">
                             <small style="font-weight:700; color:#475569;">၂. အလယ်ပိုင်း</small>
                             <div id="illDropZone2" class="drop-zone" style="padding:8px 4px; font-size:11.5px; margin-top:4px;">
@@ -236,7 +244,6 @@
                             </div>
                         </div>
 
-                        <!-- နေရာ (၃) -->
                         <div style="text-align:center;">
                             <small style="font-weight:700; color:#475569;">၃. Gallery အပေါ်</small>
                             <div id="illDropZone3" class="drop-zone" style="padding:8px 4px; font-size:11.5px; margin-top:4px;">
@@ -290,6 +297,7 @@
                     <label>🏛️ နေရာ</label>
                     <input type="text" id="f_venue">
                 </div>
+
                 <!-- Interactive Map Location Picker -->
                 <div class="form-group" style="background:#eff6ff; border:1.5px solid #93c5fd; border-radius:10px; padding:10px;">
                     <label style="color:#1e3a8a;">📍 မြေပုံပေါ်မှ တိုက်ရိုက်ရှာဖွေရွေးချယ်ရန်</label>
@@ -312,18 +320,20 @@
                 </div>
 
                 <hr>
+                <!-- Gallery Photos (Drag & Drop) -->
                 <div class="form-group">
                     <label>🖼️ Gallery ဓာတ်ပုံများ</label>
-                    <label class="btn-add-photo">
-                        ➕ ဓာတ်ပုံ ရွေးရန် / ထပ်ပေါင်းထည့်ရန်
+                    <div id="galleryDropZone" class="btn-add-photo" style="cursor:pointer;">
+                        ➕ ဓာတ်ပုံ ရွေးရန် (သို့) ဒီနေရာသို့ ဆွဲထည့်ပါ
                         <input type="file" id="f_galleryFiles" accept="image/*" multiple hidden>
-                    </label>
+                    </div>
                     <div class="gallery-meta">
                         <small id="galleryCount" style="color:#475569;">ဓာတ်ပုံ 0 ပုံ</small>
                         <button type="button" id="btnClearGallery" class="btn-clear-all" hidden>🗑️ အားလုံးဖျက်မည်</button>
                     </div>
                     <div id="galleryPreviewGrid" class="thumb-grid"></div>
                 </div>
+
                 <!-- နောက်ခံသီချင်း (BGM) ဆွဲတင်ရန် -->
                 <div class="form-group">
                     <label>🎵 နောက်ခံသီချင်း (BGM) ထည့်ရန် (MP3 / M4A / WAV)</label>
@@ -339,8 +349,9 @@
                         <audio id="adminAudioPreview" controls style="width:100%; height:32px;"></audio>
                     </div>
                 </div>
+
                 <hr>
-                <!-- Mobile Pay QR လက်ဖွဲ့အပိုင်း -->
+                <!-- Mobile Pay QR လက်ဖွဲ့အပိုင်း (Drag & Drop) -->
                 <div class="gift-editor-box">
                     <label style="color:#0f172a; font-size:14px;">💳 Mobile Pay လက်ဖွဲ့ QR အပိုင်း (Optional)</label>
                     
@@ -350,8 +361,11 @@
                     </div>
 
                     <div class="form-group">
-                        <label>QR ပုံများ ထည့်ရန် (Choose File)</label>
-                        <input type="file" id="f_qrFiles" accept="image/*" multiple>
+                        <label>QR ပုံများ ထည့်ရန်</label>
+                        <div id="qrDropZone" class="drop-zone" style="border-color:#16a34a; background:#fff; color:#15803d;">
+                            <span>➕ QR ပုံ ရွေးရန် (သို့) ဒီနေရာသို့ ဆွဲထည့်ပါ</span>
+                            <input type="file" id="f_qrFiles" accept="image/*" multiple hidden>
+                        </div>
                         <div class="gallery-meta">
                             <small id="qrCount" style="color:#475569;">QR ပုံ 0 ပုံ</small>
                             <button type="button" id="btnClearQr" class="btn-clear-all" hidden>🗑️ QR အားလုံးဖျက်မည်</button>

@@ -268,6 +268,21 @@ document.addEventListener('DOMContentLoaded', () => {
             fadeInVolume(bgm, 0.55, 2500);
             if (bgmToggle) bgmToggle.hidden = false;
             setToggleIcon();
+
+            // ဖုန်း Notification / Lock Screen တွင် Default အမည်အစား Customer အမည် ပေါ်စေရန်
+            if ('mediaSession' in navigator) {
+                const weddingData = window.WEDDING_DATA || {};
+                const customTitle = weddingData.pageTitle || document.title || 'မင်္ဂလာဧည့်ခံပွဲ ဖိတ်ကြားလွှာ';
+                const headerImgEl = document.getElementById('headerImg');
+                const artworkSrc = (headerImgEl && headerImgEl.src) ? headerImgEl.src : '';
+
+                navigator.mediaSession.metadata = new MediaMetadata({
+                    title: customTitle,
+                    artist: 'မင်္ဂလာတေးသံသာ',
+                    album: 'Wedding Invitation',
+                    artwork: artworkSrc ? [{ src: artworkSrc }] : []
+                });
+            }
         } catch (e) {
             if (bgmToggle) {
                 bgmToggle.hidden = false;

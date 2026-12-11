@@ -1756,3 +1756,29 @@ body.envelope-locked .container {
     letter-spacing: 0.3px;
     box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
 }
+/* =========================================================
+   QR ပုံများ ပိုမိုကြီးမားရှင်းလင်းစေရန်
+   ========================================================= */
+.gift-qr-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px;
+    margin: 16px 0;
+}
+
+.gift-qr-card {
+    width: 240px !important;
+    max-width: 85% !important;
+    padding: 12px !important;
+    background: #ffffff;
+    border-radius: 14px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
+}
+
+.gift-qr-card img {
+    width: 100% !important;
+    height: auto !important;
+    display: block;
+    object-fit: contain;
+}
