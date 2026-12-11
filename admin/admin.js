@@ -804,21 +804,31 @@ document.getElementById('btnExportZip').addEventListener('click', async () => {
             data.headerImage = headerZipPath;
         }
 
-        // Viber / Messenger Link Preview (og:title, og:image, og:url) ထည့်သွင်းခြင်း
+        // =========================================================
+        // Viber / Messenger Link Preview (og:title, og:image, og:url)
+        // =========================================================
         let ogZipPath = (data.headerImage && !data.headerImage.startsWith('data:'))
             ? data.headerImage
             : 'image/header.jpg';
+
         if (uploadedOgFile) {
             const ogExt = getFileExtension(uploadedOgFile, 'jpg');
             ogZipPath = `image/og_preview.${ogExt}`;
             zip.file(ogZipPath, uploadedOgFile);
         }
 
+        // Admin Panel မှ ဖြည့်ထားသော GitHub Pages URL (သို့မဟုတ်) Default Base URL ယူခြင်း
         const rawSiteUrl = (document.getElementById('f_siteUrl')?.value || '').trim();
-        const cleanBaseUrl = rawSiteUrl ? rawSiteUrl.replace(/\/+$/, '') + '/' : '';
-        const fullOgImageUrl = cleanBaseUrl ? `${cleanBaseUrl}${ogZipPath}` : ogZipPath;
+        const fallbackBase = `https://chetnorl21.github.io/${data.id}/`;
+        const cleanBaseUrl = rawSiteUrl ? rawSiteUrl.replace(/\/+$/, '') + '/' : fallbackBase;
 
-        // 1. og:title ပြောင်းခြင်း
+        // Viber တွင် ပုံတကယ်ပေါ်စေမည့် Full URL (ဥပမာ - https://chetnorl21.github.io/repo-name/image/og_preview.jpg)
+        const fullOgImageUrl = `${cleanBaseUrl}${ogZipPath}`;
+
+        // 1. <title> ပြောင်းခြင်း
+        html = html.replace(/<title>[\s\S]*?<\/title>/i, `<title>${data.pageTitle}</title>`);
+
+        // 2. og:title ပြောင်းခြင်း
         if (/<meta property="og:title" content="[^"]*">/i.test(html)) {
             html = html.replace(
                 /<meta property="og:title" content="[^"]*">/i,
@@ -831,7 +841,7 @@ document.getElementById('btnExportZip').addEventListener('click', async () => {
             );
         }
 
-        // 2. og:image (Full URL) ပြောင်းခြင်း
+        // 3. og:image (Full URL အတိအကျ) ထည့်သွင်းခြင်း
         if (/<meta property="og:image" content="[^"]*">/i.test(html)) {
             html = html.replace(
                 /<meta property="og:image" content="[^"]*">/i,
@@ -844,19 +854,17 @@ document.getElementById('btnExportZip').addEventListener('click', async () => {
             );
         }
 
-        // 3. og:url ထည့်ခြင်း
-        if (cleanBaseUrl) {
-            if (/<meta property="og:url" content="[^"]*">/i.test(html)) {
-                html = html.replace(
-                    /<meta property="og:url" content="[^"]*">/i,
-                    `<meta property="og:url" content="${cleanBaseUrl}">`
-                );
-            } else {
-                html = html.replace(
-                    /<\/head>/i,
-                    `    <meta property="og:url" content="${cleanBaseUrl}">\n</head>`
-                );
-            }
+        // 4. og:url ထည့်သွင်းခြင်း
+        if (/<meta property="og:url" content="[^"]*">/i.test(html)) {
+            html = html.replace(
+                /<meta property="og:url" content="[^"]*">/i,
+                `<meta property="og:url" content="${cleanBaseUrl}">`
+            );
+        } else {
+            html = html.replace(
+                /<\/head>/i,
+                `    <meta property="og:url" content="${cleanBaseUrl}">\n</head>`
+            );
         }
 
         zip.file('index.html', html);
